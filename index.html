@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The World of Niccolò · Damme, 1459</title>
+<meta name="description" content="An independent reader’s experiment in Dorothy Dunnett’s fifteenth century. Follow a boat, send word to Bruges and investigate a real toll.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <symbol id="rose" viewBox="0 0 80 80">
+  <g stroke="currentColor" fill="none"><circle cx="40" cy="40" r="29"/><circle cx="40" cy="40" r="25" stroke-dasharray="2 3.24"/>
+  <path d="M40 1L46 31L66 14L49 34L79 40L49 46L66 66L46 49L40 79L34 49L14 66L31 46L1 40L31 34L14 14L34 31Z"/>
+  <path fill="currentColor" d="M40 2V40L34 31ZM78 40H40L49 34ZM40 78V40L46 49ZM2 40H40L31 46ZM15 15L40 40L31 34ZM65 15L40 40L46 31ZM65 65L40 40L49 46ZM15 65L40 40L34 49Z"/>
+  <circle fill="#faf1dd" r="4" cx="40" cy="40"/></g>
+ </symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M3 4Q8 3 12 6Q16 3 21 4V19Q16 18 12 21Q8 18 3 19ZM12 6V21"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M2 10V14M6 6V18M10 3V21M14 8V16M18 6V18M22 10V14"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H21M14 5L21 12L14 19"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></symbol>
+ <symbol id="boat" viewBox="0 0 24 24"><path d="M2 15H22L18 20H6ZM10 15V2L20 12H10M7 6L3 12H7Z"/></symbol>
+ </defs>
+</svg>
+<header>
+ <div class="brand"><svg aria-hidden="true"><use href="#rose"/></svg><div>The World of <em>Niccolò</em><small>A tribute to Dorothy Dunnett</small></div></div>
+ <nav aria-label="Views"><button id="visit" aria-pressed="true">At the lock</button><button id="chart" aria-pressed="false">Atlas</button><button id="vision">The idea</button><button id="build">Build with us</button></nav>
+ <label class="mark"><svg class="icon"><use href="#book"/></svg><select id="chapter" aria-label="Reading limit"><option value="1">Book I · Chapter 1</option><option value="0">History only</option></select></label>
+</header>
+<main>
+ <section id="spread">
+  <div class="plate" id="art">
+    <img src="assets/damme.png" alt="An imagined view of Damme. Two boatmen guide a cargo of cloth toward a timber lock, past the brick gables of the quay.">
+    <div class="pinbox">
+      <button class="hot" data-detail="port" aria-label="Explore the lock" title="Explore the lock">+</button>
+      <button class="hot" data-detail="cloth" aria-label="Inspect the bales" title="Inspect the bales">+</button>
+    </div>
+    <div class="plinth"><button id="listen" aria-pressed="false"><svg class="icon"><use href="#sound"/></svg><span>Listen at the quay</span></button><button id="showMap">Trace the route <svg class="icon"><use href="#arrow"/></svg></button></div>
+  </div>
+  <div id="mapBox" class="plate" hidden>
+    <div class="engraving">
+    <svg id="map" viewBox="0 0 640 510" role="img" aria-label="Schematic route from Sluys through Damme to Bruges. See the place buttons below.">
+    <defs>
+     <pattern id="field" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+      <path stroke="#887948" stroke-width="0.75" d="M0 12h28M12 0v12M21 12v16" opacity=".24" fill="none"/>
+     </pattern>
+     <pattern id="sea" width="33" height="13" patternUnits="userSpaceOnUse">
+      <path d="M0 5q8-4 16 0t17 0" stroke="#d8e5da" stroke-width="1" fill="none" opacity=".56"/>
+     </pattern>
+     <g id="tower" stroke="#765235" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-8 0V-29H8V0Z" fill="#fcf2d5"/><path d="M-11-29L0-52L11-29Z" fill="#944f33"/><path d="M-3-21V-14M3-21V-14M0-52V-57"/>
+     </g>
+     <g id="town"><use href="#tower" x="-15" y="1"/><use href="#tower" x="13" y="5" transform="scale(.7)"/>
+     <path d="M-34 5V-10L-24-20L-14-10V-5L-4-14L5-5L17-18L28-7V5Z" fill="#f9e9bc" stroke="#765235" stroke-width="1.6"/>
+     <path d="M-29 1v-8M-22 1v-8M-8 2v-6M-3 2v-6M13 1v-6M20 1v-6" stroke="#765235" stroke-width="2"/></g>
+     <g id="trees" fill="#808354" stroke="#656535" stroke-width=".9"><path d="M0 0v-5M10 2v-4M19 3v-6"/><ellipse cx="0" cy="-11" rx="4" ry="8"/><ellipse cx="10" cy="-6" rx="3.5" ry="6.5"/><ellipse cx="19" cy="-9" rx="4.5" ry="9"/></g>
+    </defs>
+    <rect width="640" height="510" fill="#efe0bb"/><rect width="640" height="510" fill="url(#field)"/>
+    <path d="M-10 275 Q60 220 40 205T127 132T241 74Q290 65 400 32T495 -8H-10Z" fill="#416971"/>
+    <path d="M-10 275 Q60 220 40 205T127 132T241 74Q290 65 400 32T495 -8H-10Z" fill="url(#sea)"/>
+    <g fill="none" stroke="#577f83" stroke-linecap="round">
+      <path d="M315-9Q342 68 454 61T515 148Q457 163 438 192T374 233L330 277" stroke-width="29"/>
+      <path d="M400 72Q448 79 456 118T409 169L382 184M448 183Q488 190 542 170T658 210M330 277L241 305L215 350L172 381" stroke-width="4"/>
+      <path d="M330 277L124 401Q125 467 92 486L68 518" stroke-width="13"/>
+      <path d="M119 401Q82 367 104 342T66 299T30 242M122 399Q177 403 190 465T228 512M122 399Q69 416-10 386" stroke-width="4"/>
+      <path d="M113 400C67 401 66 448 117 442S176 416 131 397" stroke-width="6"/>
+    </g>
+    <g fill="none" stroke="#a18860" stroke-width="2"><path d="M-8 459L113 418L285 503M140 400L213 401L375 384L493 447L660 471M493 447L578 337L640 310M328 278L395 339L578 337L560 229L515 148M328 278L240 221L211 152L157 141M242 221L104 342"/></g>
+    <g><use href="#trees" x="238" y="180"/><use href="#trees" x="258" y="182"/><use href="#trees" x="45" y="344"/><use href="#trees" x="336" y="417"/><use href="#trees" x="473" y="279"/><use href="#trees" x="72" y="357"/><use href="#trees" x="186" y="284"/><use href="#trees" x="206" y="278"/><use href="#trees" x="530" y="320"/><use href="#trees" x="555" y="322"/><use href="#trees" x="513" y="419"/><use href="#trees" x="584" y="80"/></g>
+    <g fill="#fff9ea" font-family="Georgia,serif" font-style="italic" font-size="23">
+      <text x="34" y="74" transform="rotate(-12 34 74)">North Sea</text>
+      <text x="386" y="137" fill="#245565" transform="rotate(15 386 137)">Zwin</text>
+      <text x="164" y="355" fill="#245565" transform="rotate(-31 164 355)" font-size="18">Reie canal</text>
+      <text x="435" y="385" fill="#6e592b" letter-spacing="5">Flanders</text>
+    </g>
+    <use href="#rose" x="523" y="397" width="82" height="82" color="#764532"/>
+    <g fill="none" stroke-linecap="round">
+     <path d="M515 148Q457 163 438 192T374 233L330 277" stroke="#fff4cc" stroke-width="4" id="firstLeg"/>
+     <path d="M330 277L124 401" stroke="#fff4cc" stroke-width="4" stroke-dasharray="7 8" id="canalLine"/>
+     <path d="M330 277L285 359L209 377L124 401" id="road" stroke="#912d2a" stroke-dasharray="5 7" stroke-width="4" visibility="hidden"/>
+    </g>
+    <g fill="#402c21" font-family="Georgia,serif" font-size="31" text-anchor="middle" stroke="#f3e5c4" stroke-width="6" paint-order="stroke">
+     <use href="#town" x="525" y="134"/><text x="540" y="60">Sluys</text>
+     <use href="#town" x="317" y="260"/><text x="405" y="301">Damme</text>
+     <use href="#town" x="102" y="389"/><text x="122" y="478">Bruges</text>
+    </g>
+    <g id="here" stroke="#89302c" fill="#fff5d9" stroke-width="3"><circle r="10"/><circle r="3" fill="#89302c"/></g>
+    <g id="freight"><circle r="20" fill="#173c47" stroke="#fff" stroke-width="2"/><use href="#boat" width="25" height="25" x="-12.5" y="-12.5" fill="none" stroke="white" stroke-width="1.7"/></g>
+    <g id="message"><circle r="18" fill="#8a292b" stroke="#fff" stroke-width="2"/><use href="#mail" width="21" height="21" x="-10.5" y="-10.5" fill="none" stroke="white" stroke-width="1.7"/></g>
+    </svg>
+    </div>
+    <div id="places" aria-label="Explore a place"></div>
+    <div id="mapKey"></div>
+  </div>
+  <article id="panel" aria-live="polite"></article>
+ </section>
+ <div class="margin"><span>Flanders &nbsp; / &nbsp; September 1459</span><button id="evidence">What’s documented? <span aria-hidden="true">↗</span></button><button id="question">The lock-keeper’s beer <span aria-hidden="true">↗</span></button></div>
+</main>
+<dialog id="folio" aria-labelledby="dt"><button id="close" aria-label="Close">×</button><div id="text"></div></dialog>
+<noscript>This study needs JavaScript. Open the file in your browser to follow a message from Damme to Bruges.</noscript>
+<script src="content/dispatch.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

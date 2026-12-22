@@ -1,0 +1,59 @@
+name: Research note
+description: Bring a clue, a question or a different reading.
+body:
+  - type: markdown
+    attributes:
+      value: "This form is public. Use a spoiler-free title and stay within chapter 1 of Niccolò Rising."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you bringing?
+      options:
+        - Open question
+        - Novel reference
+        - Historical evidence
+        - Interpretation or disagreement
+        - Imagined scene or original artwork
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What did you notice?
+      description: Give one clue or question. Where could a reasonable reader disagree?
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: Place, period and date of the source
+      placeholder: "Near Bruges, 1459. Date of rule still to check."
+  - type: textarea
+    id: provenance
+    attributes:
+      label: How can someone check?
+      description: Give author, title, edition, chapter or page, and a link if available. What remains unknown?
+  - type: dropdown
+    id: spoilers
+    attributes:
+      label: When is this safe to read?
+      options:
+        - No spoilers
+        - After Niccolò Rising, chapter 1
+    validations:
+      required: true
+  - type: textarea
+    id: rights
+    attributes:
+      label: Credit and rights
+      description: For material offered for reuse, give creator, source and license or permission. Link only if unsure.
+  - type: textarea
+    id: assistance
+    attributes:
+      label: Did you work with an AI?
+      description: Mention how it helped and what you verified yourself.
+  - type: input
+    id: reviewer
+    attributes:
+      label: Human review
+      description: If someone already checked this, give their name, date and finding. Otherwise a second reader can review in a comment.

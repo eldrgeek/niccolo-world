@@ -75,7 +75,7 @@ test('Every script control has a unique HTML target',()=>{
     const html=read(page), ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(new Set(ids).size,ids.length);
     for(const [,id] of read(js).matchAll(lookup))assert.ok(ids.includes(id),id);
-    for(const [,file] of html.matchAll(/(?:src|href)="([a-z][^":]+\.(?:html|css|js|json|txt))"/g))assert.ok(read(file).length>0,file);
+    for(const [,file] of html.matchAll(/(?:src|href)="([a-z][^":]+\.(?:html|css|js|json|txt))(?:\?[^"]*)?"/g))assert.ok(read(file).length>0,file);
   }
 });
 test('Both projections, local zoom and the dividers run with the bundled land data',()=>{
@@ -97,4 +97,18 @@ test('Both projections, local zoom and the dividers run with the bundled land da
   chart.map(true);draw();chart.map(true,true);draw();
   chart.map(true,false,['Sluys','Timbuktu']);draw();
   chart.map(false);chart.set(available(data,0),events[0],false);chart.magnify(1.5);draw();
+});
+test('Museum objects are sourced, linked to visible scenes and cover all eight volumes',()=>{
+  assert.equal(new Set(data.objects.map(o=>o.id)).size,data.objects.length);
+  const bookSet=new Set();
+  for(const object of data.objects){
+    assert.match(object.id,/^[a-z0-9-]+$/);
+    assert.equal(new URL(object.url).protocol,'https:');
+    for(const k of ['title','date','collection','text','question'])assert.ok(nonempty(object[k]));
+    const scene=events.find(e=>e.id===object.stop);
+    assert.ok(scene);
+    bookSet.add(scene.book);
+  }
+  assert.equal(bookSet.size,8);
+  for(let cap=0;cap<=8;cap++)assert.ok(data.objects.some(o=>available(data,cap).some(e=>o.stop===e.id)));
 });

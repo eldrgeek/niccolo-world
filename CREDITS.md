@@ -14,6 +14,10 @@ The [Scales of Gold continuation](https://www.tapatalk.com/groups/outlanderbookc
 
 The dates reflect reader reconstructions, sometimes approximate or overlapping. No complete edition-by-edition check is claimed. Some chapters are represented by several scenes, others by none. Regional pins indicate an area, including the fictional location of the final picnic. The artwork in assets/volumes.jpg was generated with OpenAI image generation as eight imagined vignettes. It is separate from the code license and is not evidence of how a site looked.
 
+## Objects of the era
+
+The objects in [the atlas](content/atlas.json) link to the collections or research projects that describe them. Each has an original looking exercise and links to a scene by its ID. They illustrate context, with earlier and later comparisons explicitly dated. No third-party collection images are bundled. Thanks to The Met, University of Zurich, Northwestern University, Discover Islamic Art, National Museums Scotland, the National Maritime Museum in Gdańsk and Oxford’s Ashmolean Museum.
+
 ## Mapping
 
 - [Natural Earth 1:50m land](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_land.geojson), [public domain](https://www.naturalearthdata.com/about/terms-of-use/). Simplified and encoded in content/land.js as per-ring longitude and latitude deltas in thousandths of a degree. Modern coastline only.

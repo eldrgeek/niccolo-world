@@ -171,8 +171,12 @@ function createChart(canvas, places, onPin) {
       const w=ctx.measureText(name).width+14, h=focus?26:21;
       const choices=[[x+12,y-h/2],[x-12-w,y-h/2],[x-w/2,y-15-h],[x-w/2,y+14],
         [x+7,y-h-10],[x-w-7,y-h-10]];
-      const rect=choices.map(([a,b])=>[a,b,w,h]).find(box=>box[0]>2&&box[0]+w<width-2&&box[1]>0&&box[1]+h<height &&
+      let rect=choices.map(([a,b])=>[a,b,w,h]).find(box=>box[0]>2&&box[0]+w<width-2&&box[1]>0&&box[1]+h<height &&
         !blocked.some(b=>overlap(box,b))&&!pins.some(p=>p!==item && overlap(box,[p.x-4,p.y-4,8,8])));
+      if(!rect && focus) {
+        // In a cluster give the active place priority over minor pins.
+        rect=choices.map(([a,b])=>[a,b,w,h]).find(box=>box[0]>2&&box[0]+w<width-2&&box[1]>0&&box[1]+h<height&&!blocked.some(b=>overlap(box,b)));
+      }
       if(!rect)continue;
       item.rect=rect;blocked.push(rect);
       ctx.fillStyle=focus?'#752f25':'#0a2832e8';

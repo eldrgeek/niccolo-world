@@ -12,7 +12,7 @@
 
 ## Evidence and data
 
-- [Atlas JSON](https://eldrgeek.github.io/niccolo-world/content/atlas.json) contains spoilers for all eight volumes. Top-level books use one-based volume numbers in events. Join events.place to places by name. Coordinates are decimal degrees. Source is event.url when present, otherwise books[event.book - 1].timeline. Events are ordered by the reading chronology, never by ID. Adjacent events can involve different people.
+- [Atlas JSON](https://eldrgeek.github.io/niccolo-world/content/atlas.json) contains spoilers for all eight volumes. Top-level books use one-based volume numbers in events. Join events.place to places by name. Coordinates are decimal degrees. Source is event.url when present, otherwise books[event.book - 1].timeline. Join objects.stop to events.id for an object, its institution, source and research question. Events are ordered by the reading chronology, never by ID. Adjacent events can involve different people.
 - [Chapter-one pilot](https://eldrgeek.github.io/niccolo-world/damme.html) and [dispatch data](https://eldrgeek.github.io/niccolo-world/content/dispatch.js) distinguish a novel reference, history and an invented merchant exercise.
 - [Credits](https://raw.githubusercontent.com/eldrgeek/niccolo-world/main/CREDITS.md) lists provenance and rights.
 

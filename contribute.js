@@ -33,6 +33,13 @@ function start(data) {
   try{const value=localStorage.getItem('niccolo-book-limit');if(/^[0-8]$/.test(value))cap=Number(value);}catch{}
   const id=new URLSearchParams(location.hash.slice(1)).get('stop')||data.events[0].id;
   const packet=packetFor(data,id,cap);
+  const objectId=new URLSearchParams(location.search).get('object');
+  const object=packet && data.objects.find(o=>o.id===objectId&&o.stop===id);
+  if(object) {
+    packet.object=object;
+    el('kind').add(new Option('Investigate this historical object','object'));
+    el('kind').value='object';
+  }
   if(packet) {
     const {stop}=packet;
     el('return').href='./#stop='+stop.id;
@@ -48,7 +55,10 @@ function start(data) {
     el('suggest').href=el('draft').href=form.href;
   }
   function update(){
-    el('brief').value=taskText(packet,el('kind').value);
+    const task=object && el('kind').value==='object'
+      ? 'Investigate '+object.title+' ('+object.date+'). '+object.question+' Start with '+object.url+' and find an independent source. Check rights before suggesting any reuse of an image'
+      : el('kind').value;
+    el('brief').value=taskText(packet,task);
     el('feedback').textContent='';
   }
   el('kind').onchange=update;update();
@@ -63,7 +73,7 @@ else {
       el('brief').focus();el('brief').select();el('feedback').textContent='Brief selected. Use Copy on your device.';
     }
   };
-  fetch('content/atlas.json').then(r=>r.json()).then(start).catch(()=>{
+  fetch('content/atlas.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>{
     el('feedback').textContent='Scene details unavailable. You can still open the guide and contribute on GitHub.';
   });
 }

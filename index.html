@@ -6,11 +6,11 @@
 <title>The World of Niccolò · A reader’s atlas</title>
 <meta name="description" content="An independent tribute to Dorothy Dunnett. Travel through eight novels on an interactive globe, search the chronology, or step aboard a Flemish barge.">
 <meta name="theme-color" content="#071e28">
-<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="atlas.css?v=3">
 <script defer src="vendor/d3.v3.min.js"></script>
 <script defer src="content/land.js"></script>
-<script defer src="chart.js"></script>
-<script defer src="reader.js"></script>
+<script defer src="chart.js?v=3"></script>
+<script defer src="reader.js?v=3"></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -66,6 +66,7 @@
           <h1 id="town"></h1>
           <p id="story"></p>
           <div class="links">
+            <button id="objects">Objects</button>
             <button id="source">Source &amp; map notes</button>
             <button id="share"><svg><use href="#chain"/></svg><span>Copy link</span></button>
           </div>
@@ -99,6 +100,21 @@
   <div class="filters"><input type="search" id="find" placeholder="Place, year, person or word" aria-label="Search timeline"><select id="filter" aria-label="Filter by book"></select></div>
   <p class="fine" id="status" aria-live="polite"></p>
   <div id="results"></div>
+</dialog>
+<dialog id="cabinet" aria-labelledby="cabinetTitle">
+  <div class="bar"><h2 id="cabinetTitle">Objects of the era</h2><button class="close" aria-label="Close objects">×</button></div>
+  <label for="objectList">Explore the collection by book</label>
+  <select id="objectList"></select>
+  <div id="objectDate" class="kicker"></div>
+  <h3 id="objectTitle"></h3>
+  <p id="objectText"></p>
+  <p><a id="collection" target="_blank" rel="noopener noreferrer"></a></p>
+  <div class="question">
+    <p id="objectQuestion"></p>
+    <a id="objectAI">Investigate with your AI →</a>
+  </div>
+  <button class="cta" id="visitObject"></button>
+  <p class="fine">These objects give historical context. The dates may differ from the scene they accompany. Collection links open in a new tab.</p>
 </dialog>
 <dialog id="notes" aria-labelledby="ntitle">
   <div class="bar"><h2 id="ntitle">Source &amp; map notes</h2><button class="close" aria-label="Close notes">×</button></div>

@@ -162,6 +162,88 @@
     "North Berwick": {"lon": -2.724, "lat": 56.056, "regional": true, "also": "Priory of St Mary"},
     "Sevigny": {"lon": 1.247, "lat": 47.526, "regional": true, "also": "Fictional estate near Chouzy-sur-Cisse"}
   },
+  "objects": [
+    {
+      "id": "shop",
+      "stop": "1-01",
+      "title": "The mirror in a goldsmith’s shop",
+      "date": "Bruges · 1449",
+      "text": "Petrus Christus painted a whole shopfront on an oak panel. Look in the little convex mirror on the counter. Two young men with a falcon are out in the street, watching from much the same position as you.",
+      "question": "What does the mirror tell you about who could see a transaction from outside the shop?",
+      "collection": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/459052"
+    },
+    {
+      "id": "chest",
+      "stop": "2-12",
+      "title": "A battle on a marriage chest",
+      "date": "Florence · After about 1461",
+      "text": "A painted panel on this cassone compresses the Black Sea into a single landscape. The Met’s curators question both the traditional identification of the battle and whether the front belonged to this chest.",
+      "question": "Find the white hats of the Janissaries. Which side appears to be retreating, and what does that do to the title of the picture?",
+      "collection": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/192693"
+    },
+    {
+      "id": "sugar",
+      "stop": "3-14",
+      "title": "The pots beneath the sugar",
+      "date": "Kouklia · Late 1200s to late 1500s",
+      "text": "At Kouklia-Stavros, archaeologists recorded more than 30,000 vessels for sugar production. Look for the moulds and molasses pots together in figure 5 of the excavation account.",
+      "question": "How would you arrange the two pots to separate a loaf of sugar from the syrup? What else would a potter need to know about the harvest?",
+      "collection": "University of Zurich",
+      "url": "https://www.hist.uzh.ch/de/fachbereiche/altegeschichte/lehrstuehle/kolb/forschung/angegeliederte_projekte/paphos/projects/sugar.html"
+    },
+    {
+      "id": "atlas",
+      "stop": "4-15",
+      "title": "Gold on the Catalan Atlas",
+      "date": "Majorca · 1375",
+      "text": "Almost ninety years before the expedition in this volume, a mapmaker depicted Mansa Musa of Mali holding a golden orb. Open the high-resolution manuscript from the collection page and look for him on the second panel.",
+      "question": "Which details might send a merchant south in search of gold? What information would a caravan guide still have to supply?",
+      "collection": "Caravans of Gold · Northwestern University",
+      "url": "https://caravans.library.northwestern.edu/works/26/"
+    },
+    {
+      "id": "lamp",
+      "stop": "5-17",
+      "title": "Light through brass",
+      "date": "Probably Cairo · 1468–96",
+      "text": "The lamp holder made for Sultan Qaytbay has six sides. Small oil lamps inside lit up the pierced brass. The door that once gave access to them has gone.",
+      "question": "Imagine tending it every evening. Which details tell you how it was filled, lifted or cleaned?",
+      "collection": "Victoria and Albert Museum · Discover Islamic Art",
+      "url": "https://islamicart.museumwnf.org/database_item.php?id=object%3BISL%3Buk%3BMus02%3B12%3Ben"
+    },
+    {
+      "id": "harp",
+      "stop": "6-10",
+      "title": "A Highland harp",
+      "date": "Western Highlands · 15th century",
+      "text": "National Museums Scotland dates this clàrsach to the century of the Scottish court scenes. A later tradition connects it with Mary, Queen of Scots. The two dates tell different stories about the same instrument.",
+      "question": "How would you establish what a musician could play on this harp in 1471? Which evidence belongs to its later owners?",
+      "collection": "National Museums Scotland",
+      "url": "https://www.nms.ac.uk/collections/search/object?entry=26976"
+    },
+    {
+      "id": "crane",
+      "stop": "7-02",
+      "title": "The great harbour crane",
+      "date": "Gdańsk · Rebuilt 1442–44",
+      "text": "Look between the brick towers of the water gate. Workers walked inside wooden wheels to lift cargo from the ships below. In the novel, the crane becomes a vantage point from which to watch a fleet.",
+      "question": "The museum describes two pairs of wheels. What changes when you need to lift a load higher instead of lifting a heavier load?",
+      "collection": "National Maritime Museum in Gdańsk",
+      "url": "https://nmm.pl/en/crane/historia-obiektu/"
+    },
+    {
+      "id": "coin",
+      "stop": "8-24",
+      "title": "A unicorn in the palm of your hand",
+      "date": "Scotland · 1484–88",
+      "text": "This gold coin of James III dates to just after the main chronology of Gemini. The Ashmolean records its diameter as 29 millimetres and its weight as 3.92 grams. Examine both faces.",
+      "question": "Suppose a customer offered you this coin for a debt due in 1482. What would its date rule out? What would it leave open?",
+      "collection": "Ashmolean Museum · Oxford",
+      "url": "https://hcr.ashmus.ox.ac.uk/coin/hcr36488"
+    }
+  ],
   "events": [
     {"id": "1-01", "book": 1, "chapter": 1, "date": "September 1459", "place": "Sluys", "note": "Three young men, a barge and the Duke of Burgundy’s bath. Claes, Felix and Julius set off up the waterway to Bruges. At the next lock, another boat is coming.", "source": "compilation"},
     {"id": "1-02", "book": 1, "chapter": 1, "date": "September 1459", "place": "Damme", "note": "A ducal bath and a Scottish cannon arrive at the same lock. Watch what happens when Claes and his friends try to get a barge through.", "source": "compilation"},

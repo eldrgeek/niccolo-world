@@ -151,3 +151,11 @@ output{display:block;font-size:24px;color:var(--gold);margin:14px 0}
 .text .fine{margin-top:14px}
 .develop{margin-top:24px}
 @media(max-width:810px){.columns{grid-template-columns:minmax(0,1fr)}.text{max-width:640px}.columns>div{min-width:0}.text select{font-size:15px}}
+#objects{color:var(--gold);border-color:#edc78391}
+#objectList{margin:6px 0 24px}
+#objectTitle{font-size:30px;font-weight:400;line-height:1.15;margin:6px 0 10px}
+.question{padding:14px 18px;background:#09212a;border-left:2px solid var(--gold);margin:16px 0}
+.question p{margin-bottom:6px}
+.question a,#collection{font:500 15px/1.5 var(--sans)}
+#cabinet .fine{margin:15px 0 0}
+@media(max-width:1090px){.links{gap:10px 14px}.links button{font-size:13px}}

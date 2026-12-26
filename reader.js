@@ -68,6 +68,9 @@ function init(data) {
     $('scope').textContent=single?'✓ This book only':'This book only';
     // Clear formerly visible text as well as filtering the next dialog.
     $('details').replaceChildren();$('results').replaceChildren();$('find').value='';
+    cabinet=[];$('objectList').replaceChildren();
+    for(const id of ['objectDate','objectTitle','objectText','objectQuestion','visitObject','collection'])$(id).textContent='';
+    for(const id of ['collection','objectAI'])$(id).removeAttribute('href');
     $('status').textContent='';$('distance').textContent='';
     filteredByPin='';
   }
@@ -146,6 +149,30 @@ function init(data) {
     $('filter').value=single?current.book:0;$('find').value=name;
     search();$('timeline').showModal();$('find').focus();$('find').select();
   }
+  let cabinet=[];
+  function objectDetails(){
+    const item=cabinet.find(o=>o.id===$('objectList').value);
+    const scene=items.find(e=>e.id===item.stop);
+    $('objectTitle').textContent=item.title;
+    $('objectDate').textContent=item.date;
+    $('objectText').textContent=item.text;
+    $('objectQuestion').textContent=item.question;
+    $('collection').href=item.url;
+    $('collection').textContent='View at '+item.collection+' ↗';
+    $('objectAI').href='contribute.html?object='+item.id+'#stop='+item.stop;
+    $('visitObject').textContent='Go to '+scene.place+' · '+chapterName(scene)+' →';
+    $('visitObject').onclick=()=>{$('cabinet').close();jump(scene);};
+  }
+  $('objects').onclick=()=>{
+    pause();
+    cabinet=data.objects.filter(o=>items.some(e=>e.id===o.stop));
+    $('objectList').replaceChildren();
+    const scene=o=>items.find(e=>e.id===o.stop);
+    cabinet.forEach(o=>option('objectList',roman[scene(o).book-1]+' · '+o.title,o.id));
+    $('objectList').value=(cabinet.find(o=>scene(o).book===current.book)||cabinet[0]).id;
+    objectDetails();$('cabinet').showModal();
+  };
+  $('objectList').onchange=objectDetails;
   function source(){
     pause();
     const entry=$('details'), place=places[current.place], book=books[current.book-1];
@@ -221,7 +248,7 @@ function init(data) {
   setLimit();followHash();
 }
 if(typeof module==='object')module.exports={available,searchEvents,readCap};
-else fetch('content/atlas.json').then(r=>{if(!r.ok)throw Error('Atlas data unavailable');return r.json();}).then(data=>{
+else fetch('content/atlas.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Atlas data unavailable');return r.json();}).then(data=>{
   $('reader').hidden=false;
   init(data);
   $('notice').hidden=true;

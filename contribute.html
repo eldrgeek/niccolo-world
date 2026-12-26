@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contribute · The World of Niccolò</title>
-<link rel="stylesheet" href="atlas.css?v=3">
-<script defer src="contribute.js?v=3"></script>
+<link rel="stylesheet" href="atlas.css?v=4">
+<meta name="description" content="An invitation to readers and writers of The World of Niccolò. Bring a thought about Dorothy Dunnett’s novels and explore it with your own AI.">
+<link rel="stylesheet" href="contribute.css?v=4">
+<script defer src="contribute.js?v=4"></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true"><defs> <symbol id="rose" viewBox="0 0 80 80">
@@ -17,49 +19,81 @@
 </defs></svg>
 <header class="mast">
   <a href="./" class="brand"><svg aria-hidden="true"><use href="#rose"/></svg><span>The World of <em>Niccolò</em><small>A tribute to Dorothy Dunnett</small></span></a>
-  <nav aria-label="Contributors"><a id="return" href="./">← Atlas</a><a href="https://github.com/eldrgeek/niccolo-world/blob/main/CONTRIBUTING.md">Guide ↗</a><a href="https://github.com/eldrgeek/niccolo-world">GitHub ↗</a></nav>
+  <nav aria-label="Contribute"><a id="return" href="./">← Back to the atlas</a><button id="how">How to share</button></nav>
 </header>
-<main class="text">
-  <div class="intro">
-    <div class="kicker">A community atlas</div>
-    <h1>Bring one clue.</h1>
-    <p>Did we miss a stop? Can you locate a workshop, date a letter, or tell us what a merchant could have known that morning? A chapter reference and a few sentences are enough to begin.</p>
-    <div class="context" id="context">Choose a <a href="./">scene on the atlas</a> to bring its details here.</div>
+<main class="invitation">
+  <section class="welcome" aria-labelledby="welcome">
+    <div>
+      <div class="kicker">An invitation to readers &amp; writers</div>
+      <h1 id="welcome">What stayed with <em>you?</em></h1>
+      <p>If we were talking about Dunnett over supper, what would you bring up first? A joke you caught on the second reading? A character you’d love to hear tell their side of the story?</p>
+      <p class="welcomeAI">A single question is a welcome contribution. Your AI can help you follow a hunch, find a source, or even put a new place on the map. You bring the idea and decide what rings true. You don’t need to know how to code.</p>
+    </div>
+    <figure id="vignette">
+      <div id="painting" role="img" aria-label="An imagined barge in Flanders"></div>
+      <figcaption id="caption">A barge in Flanders · Niccolò Rising</figcaption>
+    </figure>
+  </section>
+  <noscript>You can share a question in the <a href="https://github.com/eldrgeek/niccolo-world/issues/new?template=reader.yml">reader’s notebook</a>. Turn on JavaScript to write here and take your note to your AI.</noscript>
+  <div id="workspace" hidden>
+    <section class="writing" aria-label="Write or borrow a starting thought">
+      <div class="desk">
+        <h2><label for="idea">A note in the margin</label></h2>
+        <div class="where">
+          <span id="context">About the series</span>
+          <button id="change" aria-expanded="false" aria-controls="choose">Choose a scene</button>
+        </div>
+        <div id="choose" hidden>
+          <label for="choice">Which scene are you thinking of?</label>
+          <select id="choice"></select>
+          <p class="hint">You can also write about the series as a whole. Your reading limit on the atlas applies here too.</p>
+        </div>
+        <div id="object" hidden><a id="objectLink" target="_blank" rel="noopener noreferrer"></a></div>
+        <textarea id="idea" rows="5" placeholder="I keep thinking about…" aria-describedby="private"></textarea>
+        <p id="private" class="hint">Your words stay on this page until you choose to share them. Save a copy before you leave.</p>
+        <div class="actions">
+          <button class="cta" id="copy">Copy a message for my AI</button>
+          <button class="under" id="ready">I’m ready to share ↓</button>
+        </div>
+        <p id="feedback" role="status" class="hint"></p>
+        <p class="tip">Paste the message into a conversation with your AI and send it. It includes your idea and the scene you chose. You can ask your AI to interview you, one question at a time, or simply write the note yourself.</p>
+        <details id="preview">
+          <summary>What will my AI see?</summary>
+          <textarea id="brief" rows="9" aria-label="Message for your AI" readonly></textarea>
+        </details>
+      </div>
+      <aside class="starters" aria-labelledby="borrow">
+        <h2 id="borrow">Borrow a beginning</h2>
+        <p>Choose a thought below and make it your own.</p>
+        <div id="ideas"></div>
+      </aside>
+    </section>
+    <section id="sharing" aria-labelledby="shareTitle">
+      <h2 id="shareTitle" tabindex="-1">Share it with other readers</h2>
+      <p>Read your note aloud. Does it still sound like you? Put the version you like in the <button class="under" id="edit">space above</button>. If you used an AI, tell us how it helped. Include a book, chapter or link if you have one. An open question is fine, too.</p>
+      <div class="routes">
+        <div>
+          <h3>Send it to the atlas</h3>
+          <p>We collect notes on GitHub, a website where readers can reply. You’ll need a free account. Opening a draft sends your note to GitHub. Check it there and choose <strong>Create</strong> to make it public. We review suggestions before adding them to the atlas.</p>
+          <p class="hint">Leave out private details and use your own words. Flag spoilers at the start of your note.</p>
+          <a id="draft" class="cta" href="https://github.com/eldrgeek/niccolo-world/issues/new?template=reader.yml" target="_blank" rel="noopener noreferrer">Open a draft on GitHub ↗</a>
+          <p id="longNote" class="hint" hidden>That’s too long to fill in automatically. Copy your note, open the draft and paste it into the box there.</p>
+        </div>
+        <div>
+          <h3>Prefer to skip GitHub?</h3>
+          <p>Save your note for your book group, or send it to a friend who can post it for you with your permission. The scene goes with it. Saving a copy keeps the note on your device.</p>
+          <div class="actions"><button class="outline" id="save">Save my note</button><button class="under" id="plain">Copy my note</button></div>
+          <p id="saved" class="hint" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <details id="technical">
+      <summary>For anyone helping with the website</summary>
+      <p>You can ask an AI that works with code to prepare the change for you. Give it our <a href="llms.txt">guide for AI helpers</a> and <a href="https://github.com/eldrgeek/niccolo-world/blob/main/AGENTS.md">project instructions</a>. Ask it to show you the result before it submits anything.</p>
+      <p><a id="packet" hidden download>Download this scene for your AI</a><span id="fileHelp" hidden> as a small data file called JSON. </span><a href="content/atlas.json">The complete atlas file</a> contains spoilers for all eight books.</p>
+      <p>For the technical steps, see <a href="https://github.com/eldrgeek/niccolo-world/blob/main/CONTRIBUTING.md">how to suggest a change</a>, <a href="https://github.com/eldrgeek/niccolo-world">the website’s code</a> or the <a id="suggest" href="https://github.com/eldrgeek/niccolo-world/issues/new?template=atlas.yml">detailed research form</a>.</p>
+    </details>
   </div>
-  <section class="columns">
-    <div>
-      <h2>With your own AI</h2>
-      <p>Copy this brief into your assistant. It can research a question, draft a note or prepare a change to the site. Review its sources before sharing.</p>
-      <label for="kind">What would you like to add?</label>
-      <select id="kind">
-        <option>Check this scene or correct its map pin</option>
-        <option>Add a missing stop to the timeline</option>
-        <option>Find a period map or object we can show</option>
-        <option>Investigate what someone knew and when</option>
-        <option>Improve the atlas code or accessibility</option>
-      </select>
-      <label for="brief">Brief for your AI</label>
-      <textarea id="brief" rows="7" readonly>Read https://github.com/eldrgeek/niccolo-world/blob/main/AGENTS.md and help me propose one sourced change to the atlas for review.</textarea>
-      <div class="actions"><button id="copy" class="cta">Copy brief</button><a id="packet" hidden download>Download stop JSON</a></div>
-      <p id="feedback" role="status" class="fine"></p>
-    </div>
-    <div>
-      <h2>Share a finding</h2>
-      <p>Anyone with a GitHub account can <a id="suggest" href="https://github.com/eldrgeek/niccolo-world/issues/new?template=atlas.yml">open a research note</a>. No code required. The form is public once submitted.</p>
-      <ol>
-        <li>Keep the title free of spoilers. Give the book, chapter and location in the form.</li>
-        <li>Use your own words. Separate what the novel says from historical evidence and your interpretation.</li>
-        <li>Include a page or link, your uncertainties, any AI help and what you checked yourself.</li>
-      </ol>
-      <a id="draft" class="cta" href="https://github.com/eldrgeek/niccolo-world/issues/new?template=atlas.yml">Draft on GitHub ↗</a>
-      <p class="fine">You review and submit the note. A maintainer can then check the evidence and merge a change.</p>
-    </div>
-  </section>
-  <section class="develop">
-    <h2>Build a change together</h2>
-    <p>Fork <a href="https://github.com/eldrgeek/niccolo-world">the repository</a>, follow the <a href="https://github.com/eldrgeek/niccolo-world/blob/main/CONTRIBUTING.md">contributor guide</a>, run the checks and open a pull request. Your AI can start with the <a href="llms.txt">project index</a> or <a href="https://github.com/eldrgeek/niccolo-world/blob/main/AGENTS.md">agent instructions</a>.</p>
-    <p class="fine"><a href="content/atlas.json">Complete atlas data (JSON)</a> contains spoilers for all eight novels. For a single scene use the download above. Never put private notes, credentials, book scans or long excerpts in an issue or pull request.</p>
-  </section>
 </main>
 </body>
 </html>

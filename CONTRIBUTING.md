@@ -1,15 +1,37 @@
-# Bring one clue
+# What stayed with you?
 
-## Add a stop, a source or an object
+You are welcome here as a reader, a novelist, a history enthusiast or simply someone who has a question. What did you notice on a second reading? Whose side of an argument would you like to hear? You might have a better location for a workshop, or a hunch about how a secret got out.
 
-On the [atlas](https://eldrgeek.github.io/niccolo-world/), find the scene closest to your idea. Choose **Contribute**. You can copy a brief into any AI or download a small JSON file with the current scene. For a first project, check the site of a single regional pin, trace the news of a ship, or find a period object with an open museum record.
+## Start with a sentence
 
-1. Open the [atlas note form](https://github.com/eldrgeek/niccolo-world/issues/new?template=atlas.yml). Anyone with a GitHub account can propose a change. The separate Research note form is for the chapter-one pilot.
-2. Keep the title spoiler-free. Identify the last book and chapter needed to discuss the idea. Summarize one finding in original prose and include the edition, page, chapter or a stable source. Say which facts remain uncertain. For an image provide a source, creator, date, rights and alt text.
-3. Check any AI output against the source. State what was AI-assisted and what you checked. Submit the note yourself after review or use the pull request path below. An issue is public, so keep personal and private material out.
-4. Another reader can compare the evidence, record a decision and add a credit. Keep reasonable disagreements visible. Atlas notes are suggestions until reviewed and merged by a maintainer.
+1. Visit [Contribute](https://eldrgeek.github.io/niccolo-world/contribute.html). Write your thought or borrow one of the suggested beginnings. If you came from the atlas, the page remembers your scene. You can change it.
+2. If you want company, choose **Copy a message for my AI**. Paste the message into your usual AI chat and send it. Ask your AI to talk it through with you, look for a source or prepare a change to the map. Ask it to show you what it found and where it’s uncertain.
+3. Put the version that sounds like you in the note box. A question on its own is enough. For a reading of a scene, give the book and chapter. For a historical claim, include a source if you have one. Label an imagined scene as your own. Tell us how your AI helped.
+4. Use **Open a draft on GitHub** to send your note to the website where we collect suggestions. Check the draft. A free account lets you post it publicly by choosing **Create**. Other readers can respond and help check details. We review proposed additions before they appear in the atlas. You can also save a copy for a friend or your book group.
 
-## Make a pull request with your AI
+The [short form for readers](https://github.com/eldrgeek/niccolo-world/issues/new?template=reader.yml) and [detailed research form](https://github.com/eldrgeek/niccolo-world/issues/new?template=atlas.yml) go to the same place. Keep titles free of spoilers. Leave out private information, scans and copied book passages.
+
+## A first question at Damme
+
+*Niccolò Rising*, chapter 1, gives us beer for the lock keeper. Compare [the rule on PDF page 24](https://www.vliz.be/imisdocs/publications/ocrd/242934.pdf#page=24) with [the editor’s explanation on printed page 79](https://www.vliz.be/imisdocs/publications/ocrd/242934.pdf#page=80). Both concern shipments of Bruges beer. What would establish the custom for other cargo in 1459? A second tariff, an account book or a competing translation would all help.
+
+## Give another reader a way to check
+
+- State one question or claim. Say whether it comes from the novel, historical evidence, your interpretation or an imagined scene.
+- Give the place, period and source date separately. Cite author, title, edition, chapter or page and a stable link where available. Say what remains uncertain.
+- Mark the last chapter someone must finish to read your note safely, or “No spoilers.” Issues are public. Keep titles safe for everyone and leave anything beyond chapter 1 out of the pilot.
+- Use your own words. For original work, give your credit and permission terms. For other material, document the creator, source and license or link to it. Leave book scans and full passages out.
+- Mention any AI help and what you checked yourself. A second reader checks the evidence and records their name, review date and decision. If readings differ, preserve both with their reasons.
+
+## Ask your own AI
+
+> Help me investigate one question for The World of Niccolò. Did a boat carrying a bath owe beer, too? Stay within chapter 1 of Niccolò Rising. Compare PDF pages 24 and 80 of https://www.vliz.be/imisdocs/publications/ocrd/242934.pdf and seek independent evidence for other cargo in 1459. Distinguish the rule from editorial commentary, a possible custom and the novel. Give exact citations and dates, flag inaccessible sources and leave gaps open. Draft a short note for me to verify before sharing. Do not post anything.
+
+## For people and AIs working on the website
+
+If your AI can edit code, it can follow these steps and prepare the change for you. Have it explain the result and wait for your approval before sharing it.
+
+### Propose a change for review
 
 Read [AGENTS.md](AGENTS.md) and [CREDITS.md](CREDITS.md). Fork the repository, clone your fork and create a topic branch such as `git switch -c atlas/add-port`. Never send an AI a GitHub token or let a draft write directly to this project’s default branch.
 
@@ -35,21 +57,3 @@ Read [AGENTS.md](AGENTS.md) and [CREDITS.md](CREDITS.md). Fork the repository, c
 - For a historical object, add an entry to `objects`. Give it a unique lowercase `id`, a `stop` linking it to an existing event ID, a `title`, a `date` including provenance, short original `text`, a `question` for visitors, the holding `collection` and a stable HTTPS `url`. Check the record against the museum or archive and test **Objects → Investigate with your AI**. The scene’s reading limit applies. For imagined scenes, begin with an issue and make clear what was invented.
 - Run `node --test tests/*.test.js` on Node 22 or later. Preview from the repo root with `python3 -m http.server 8000` and visit http://localhost:8000/. Test the direct scene link, search, globe, map and the reading limit one book earlier. Use a keyboard and a narrow window.
 - Inspect `git diff`, commit only the proposed files, push the branch to your fork and open a pull request against `eldrgeek/niccolo-world:main`. Include sources, rights, AI use, checks and limitations. GitHub Pages publishes the merged version. No account or token is needed to read the atlas.
-
-## A first question at Damme
-
-*Niccolò Rising*, chapter 1, gives us beer for the lock keeper. Compare [the rule on PDF page 24](https://www.vliz.be/imisdocs/publications/ocrd/242934.pdf#page=24) with [the editor’s explanation on printed page 79](https://www.vliz.be/imisdocs/publications/ocrd/242934.pdf#page=80). Both concern shipments of Bruges beer. What would establish the custom for other cargo in 1459? A second tariff, an account book or a competing translation would all help.
-
-## Give another reader a way to check
-
-- State one question or claim. Say whether it comes from the novel, historical evidence, your interpretation or an imagined scene.
-- Give the place, period and source date separately. Cite author, title, edition, chapter or page and a stable link where available. Say what remains uncertain.
-- Mark the last chapter someone must finish to read your note safely, or “No spoilers.” Issues are public. Keep titles safe for everyone and leave anything beyond chapter 1 out of the pilot.
-- Use your own words. For original work, give your credit and permission terms. For other material, document the creator, source and license or link to it. Leave book scans and full passages out.
-- Mention any AI help and what you checked yourself. A second reader checks the evidence and records their name, review date and decision. If readings differ, preserve both with their reasons.
-
-## Ask your own AI
-
-> Help me investigate one question for The World of Niccolò. Did a boat carrying a bath owe beer, too? Stay within chapter 1 of Niccolò Rising. Compare PDF pages 24 and 80 of https://www.vliz.be/imisdocs/publications/ocrd/242934.pdf and seek independent evidence for other cargo in 1459. Distinguish the rule from editorial commentary, a possible custom and the novel. Give exact citations and dates, flag inaccessible sources and leave gaps open. Draft a short note for me to verify before sharing. Do not post anything.
-
-For changes to the site, read [AGENTS.md](AGENTS.md) and propose one focused pull request.

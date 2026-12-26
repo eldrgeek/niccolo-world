@@ -6,11 +6,12 @@
 <title>The World of Niccolò · A reader’s atlas</title>
 <meta name="description" content="An independent tribute to Dorothy Dunnett. Travel through eight novels on an interactive globe, search the chronology, or step aboard a Flemish barge.">
 <meta name="theme-color" content="#071e28">
-<link rel="stylesheet" href="atlas.css?v=3">
+<link rel="stylesheet" href="atlas.css?v=4">
 <script defer src="vendor/d3.v3.min.js"></script>
 <script defer src="content/land.js"></script>
-<script defer src="chart.js?v=3"></script>
-<script defer src="reader.js?v=3"></script>
+<script defer src="map-input.js"></script>
+<script defer src="chart.js?v=4"></script>
+<script defer src="reader.js?v=4"></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -43,6 +44,7 @@
   <div id="notice" role="status">Unfolding the atlas…</div>
   <div id="reader" hidden>
     <section class="spread" aria-label="The House of Niccolò">
+      <div class="visual">
       <div class="stage">
         <canvas id="earth" tabindex="0" aria-label="Interactive globe. Drag or use arrow keys to explore. Plus and minus zoom. Home resets. Every stop is also available in Timeline."></canvas>
         <div class="projection segment">
@@ -50,14 +52,21 @@
           <button id="flat" aria-pressed="false"><svg><use href="#map"/></svg> Map</button>
         </div>
         <button class="float" id="scope" aria-pressed="false">This book only</button>
-        <div class="tools">
-          <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
-          <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
-          <button id="recenter" title="Reset view" aria-label="Reset view"><svg><use href="#pin"/></svg></button>
-          <button id="dividers" title="Measure between places" aria-label="Measure between places"><svg><use href="#measure"/></svg></button>
-        </div>
         <div class="key"><i></i> <span id="legend">Scene changes, approximate</span></div>
-        <div class="help">Drag to turn · Select a pin</div>
+        <div class="help">Drag to turn · Scroll or pinch to zoom</div>
+      </div>
+      <div class="map-tools" role="group" aria-label="Explore the map">
+        <div class="zoomline">
+          <label for="zoom">Zoom</label>
+          <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+          <input type="range" id="zoom" min="0" max="100" value="0" aria-controls="earth">
+          <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+          <span id="level" aria-hidden="true">1×</span>
+        </div>
+        <button id="near"><svg aria-hidden="true"><use href="#pin"/></svg><span>Zoom to this place</span></button>
+        <button id="recenter" aria-label="Reset view">Reset</button>
+        <button id="dividers" title="Measure between places" aria-label="Measure between places"><svg><use href="#measure"/></svg></button>
+      </div>
       </div>
       <article id="scene" tabindex="-1">
         <figure><div id="painting" role="img"></div><figcaption id="caption"></figcaption></figure>
@@ -94,7 +103,7 @@
   </div>
   <noscript>Enable JavaScript to explore the globe. The <a href="content/atlas.json">timeline data</a> includes spoilers.</noscript>
 </main>
-<footer><span>An independent reader’s atlas of <i>The House of Niccolò</i></span><a href="contribute.html">Build with your AI</a><a href="https://github.com/eldrgeek/niccolo-world">GitHub ↗</a><a href="https://github.com/eldrgeek/niccolo-world/blob/main/CREDITS.md">Credits</a></footer>
+<footer><span>An independent reader’s atlas of <i>The House of Niccolò</i></span><a href="contribute.html">Share a thought</a><a href="https://github.com/eldrgeek/niccolo-world">GitHub ↗</a><a href="https://github.com/eldrgeek/niccolo-world/blob/main/CREDITS.md">Credits</a></footer>
 <dialog id="timeline" aria-labelledby="ttitle">
   <div class="bar"><h2 id="ttitle">Timeline</h2><button class="close" aria-label="Close timeline">×</button></div>
   <div class="filters"><input type="search" id="find" placeholder="Place, year, person or word" aria-label="Search timeline"><select id="filter" aria-label="Filter by book"></select></div>

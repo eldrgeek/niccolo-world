@@ -2,9 +2,9 @@
 
 An independent reader-built tribute to Dorothy Dunnett’s *House of Niccolò*.
 
-[Explore the atlas](https://eldrgeek.github.io/niccolo-world/) · [At the lock](https://eldrgeek.github.io/niccolo-world/damme.html) · [Contribute with your AI](https://eldrgeek.github.io/niccolo-world/contribute.html) · [Submit a note](https://github.com/eldrgeek/niccolo-world/issues/new?template=atlas.yml)
+[Explore the atlas](https://eldrgeek.github.io/niccolo-world/) · [At the lock](https://eldrgeek.github.io/niccolo-world/damme.html) · [Share a thought](https://eldrgeek.github.io/niccolo-world/contribute.html) · [Submit a note](https://github.com/eldrgeek/niccolo-world/issues/new?template=reader.yml)
 
-Choose any of the eight books, search for a place or person, or play the journey. The globe and flat chart share a series of reader-selected scenes. The dividers compare distances. Open **Objects** for a museum or archive record and a question you can investigate with your own AI. The connections mark changes of scene and can switch travellers. The dates and pins are working readings open to correction. Choose a reading limit before exploring to hide later books. The default atlas shows the whole series.
+Choose any of the eight books, search for a place or person, or play the journey. Scroll or pinch over the globe, flat map or Damme chart to zoom. Each view also has a slider, plus and minus buttons and a reset. Use **Zoom to** to see the selected place up close. The globe and flat chart share a series of reader-selected scenes. The dividers compare distances. Open **Objects** for a museum or archive record and a question you can investigate with your own AI. The connections mark changes of scene and can switch travellers. The dates and pins are working readings open to correction. Choose a reading limit before exploring to hide later books. The default atlas shows the whole series.
 
 The [timeline data](content/atlas.json) and external discussions contain spoilers. [Contributing](CONTRIBUTING.md) explains how to check a scene, add a place and propose an edit. [Agent instructions](AGENTS.md) and [llms.txt](llms.txt) provide starting points for assistants. No keys, AI provider or database are required.
 

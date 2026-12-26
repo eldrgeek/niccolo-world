@@ -1,0 +1,23 @@
+name: A reader’s note
+description: Bring a question, an observation, an imagined scene or another way to read the story.
+body:
+  - type: markdown
+    attributes:
+      value: "Your note will be public when you choose Create. Keep the title free of spoilers. A question on its own is welcome."
+  - type: textarea
+    id: scene
+    attributes:
+      label: Where are you in the story?
+      description: A book and chapter help other readers avoid spoilers. For a general thought, you can leave this blank.
+  - type: textarea
+    id: note
+    attributes:
+      label: What would you like to share?
+      description: Please use your own words. If you imagined a scene, say so. Tell us how your AI helped, if you used one.
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else you’d like us to know?
+      description: You can add a source, something you’re unsure about or how you’d like to be credited.

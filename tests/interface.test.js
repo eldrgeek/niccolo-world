@@ -27,7 +27,7 @@ function screen() {
     return dom.get(id);
   }
   const env={document:{getElementById:get,addEventListener(){}},matchMedia:()=>({matches:false})};
-  vm.runInNewContext(read('content/dispatch.js')+'\n'+read('app.js'),env);
+  vm.runInNewContext(read('content/dispatch.js')+'\n'+read('map-input.js')+'\n'+read('lock-map.js')+'\n'+read('app.js'),env);
   return {get,go:env.act,read:()=>get('panel').innerHTML,cap:n=>get('chapter').onchange({target:{value:String(n)}})};
 }
 test('Rider and boat, going back to the lock and examining a port',()=>{
@@ -64,4 +64,19 @@ test('The tour includes comparisons and a way in for a contributor',()=>{
   assert.doesNotMatch(get('text').innerHTML,/Dossiers/);
   get('join').onclick();
   assert.match(get('text').innerHTML,/Draft a contribution/);
+});
+test('The Damme map enlarges, follows the selected port and resets to the full route',()=>{
+  const {go,get}=screen();
+  const box=()=>get('map').attributes.viewBox.split(' ').map(Number);
+  go('chart');
+  get('lockIn').onclick();
+  assert.ok(box()[2]<640);
+  const left=box()[0];
+  go('place0');
+  assert.ok(box()[0]>left);
+  get('lockZoom').value='4';
+  get('lockZoom').oninput();
+  assert.equal(box()[2],160);
+  get('lockReset').onclick();
+  assert.deepEqual(box(),[0,0,640,510]);
 });

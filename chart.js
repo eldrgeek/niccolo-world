@@ -1,7 +1,7 @@
 'use strict';
 // Only the projection, graticule and spherical geometry come from D3.
 // The flat chart and the globe share the same points and selection.
-function createChart(canvas, places, onPin) {
+function createChart(canvas, places, onPin, onZoom=()=>{}, onExplore=()=>{}) {
   const ctx = canvas.getContext('2d'), geo = d3.geo;
   const rad = Math.PI / 180;
   const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -19,8 +19,12 @@ function createChart(canvas, places, onPin) {
   })};
   const grid = geo.graticule().step([15,15])();
   let width, height, radius, cx, cy, scale, flat = false, lon = 10, lat = 34;
-  let events = [], selected, pins = [], drag, animation, drawRequest, trace;
-  let zoom = 1, fitted = false, mapScale = 1, hovered = '';
+  let events = [], selected, pins = [], animation, drawRequest, trace;
+  let zoom = 1, fitted = false, manualZoom = false, mapScale = 1, hovered = '';
+  // A log slider gives equal space to each doubling, from hemisphere to local detail.
+  const minimum=()=>flat ? Math.max(70,width/(2*Math.PI)) : radius;
+  const maximum=()=>flat ? 95000 : radius*256;
+  const scaleNow=()=>flat ? mapScale : radius*zoom;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const names = () => trace || [...new Set(events.map(e=>e.place))];
   // A deterministic star field and stipple tile keep the paper still while the globe turns.
@@ -56,7 +60,7 @@ function createChart(canvas, places, onPin) {
     ctx.restore();
   }
   function projection() {
-    scale = flat ? mapScale : radius * zoom;
+    scale = scaleNow();
     const p = flat
       ? geo.mercator().center([0,lat]).rotate([-lon,0])
       : geo.orthographic().rotate([-lon,-lat]).clipAngle(90);
@@ -65,6 +69,8 @@ function createChart(canvas, places, onPin) {
   function draw() {
     if(!selected || !width || !height) return;
     const project=projection(), path=geo.path().projection(project).context(ctx);
+    const factor=scale/minimum();
+    onZoom({factor,percent:clamp(100*Math.log(factor)/Math.log(maximum()/minimum()),0,100)});
     ctx.clearRect(0,0,width,height);
     ctx.save();
     if(!flat) {
@@ -73,13 +79,15 @@ function createChart(canvas, places, onPin) {
         ctx.fillRect(x*width,y*height,s*1.45+.35,s*1.45+.35);
       }
       if(zoom===1)brass();
-      disk(cx,cy,scale);
-      ctx.shadowColor='#3cbcca66';
-      ctx.shadowBlur=22;
-      ctx.fillStyle='#193c46';
-      ctx.fill();
-      ctx.shadowBlur=0;
-      ctx.clip();
+      if(scale<Math.hypot(cx,cy)+40){
+        disk(cx,cy,scale);
+        ctx.shadowColor='#3cbcca66';
+        ctx.shadowBlur=22;
+        ctx.fillStyle='#193c46';
+        ctx.fill();
+        ctx.shadowBlur=0;
+        ctx.clip();
+      }
     }
     let light=ctx.createRadialGradient(cx*.72,cy*.55,0,cx,cy,flat?width:scale*1.1);
     light.addColorStop(0,'#347681');
@@ -101,13 +109,14 @@ function createChart(canvas, places, onPin) {
     ctx.strokeStyle='#f3de9c';
     ctx.stroke();
     ctx.beginPath();
-    if(flat && scale>900) {
-      const step=scale>7000 ? 1 : 5;
-      const x=width/scale/rad/2+step, y=height/scale/rad/2+step;
+    if(scale>900 && Math.abs(lat)<80 && Math.abs(lon)<160) {
+      const step=scale>40000 ? .1 : scale>14000 ? .25 : scale>4800?1:scale>2100?2:5;
+      const x=Math.min(120,width/scale/rad/(flat?1:Math.cos(lat*rad)))+step;
+      const y=height/scale/rad+step;
       path(geo.graticule().extent([[lon-x,clamp(lat-y,-84,84)],[lon+x,clamp(lat+y,-84,84)]]).step([step,step])());
     } else path(grid);
     ctx.strokeStyle='#ebebc844';ctx.lineWidth=.7;ctx.stroke();
-    if(!flat) {
+    if(!flat && scale*.45<Math.hypot(cx,cy)) {
       const shadow=ctx.createRadialGradient(cx,cy,scale*.45,cx,cy,scale);
       shadow.addColorStop(0,'#06272f00');shadow.addColorStop(.8,'#06192238');shadow.addColorStop(.987,'#03192394');shadow.addColorStop(1,'#eac98544');
       ctx.fillStyle=shadow;ctx.fillRect(0,0,width,height);
@@ -160,8 +169,7 @@ function createChart(canvas, places, onPin) {
     }
     ctx.restore();
     // Keep labels clear of the bezel, controls and one another.
-    const blocked = [[0,0,175,48],[width-126,0,126,48],[0,height-24,width,24],
-      width>545?[0,cy-95,45,190]:[0,height-196,42,194]];
+    const blocked = [[0,0,175,48],[width-126,0,126,48],[0,height-24,width,24]];
     const overlap = (a,b) => a[0]<b[0]+b[2] && a[0]+a[2]>b[0] && a[1]<b[1]+b[3] && a[1]+a[3]>b[1];
     for(const item of pins){
       const {name,x,y}=item;
@@ -196,12 +204,12 @@ function createChart(canvas, places, onPin) {
     const pts=list.map(point), xs=pts.map(p=>p[0]), ys=pts.map(p=>merc(p[1]));
     const left=Math.min(...xs),right=Math.max(...xs),top=Math.max(...ys),bottom=Math.min(...ys);
     lon=(left+right)/2;lat=inverse((top+bottom)/2);
-    mapScale=clamp(Math.min((width-140)/Math.max(.002,(right-left)*rad),(height-144)/Math.max(.002,top-bottom)),70,55000);
+    mapScale=clamp(Math.min((width-140)/Math.max(.002,(right-left)*rad),(height-144)/Math.max(.002,top-bottom)),minimum(),55000);
     fitted=true;
   }
   function reset() {
     cancelAnimationFrame(animation);
-    zoom=1;
+    zoom=1;manualZoom=false;hovered='';
     if(flat)fit(names());
     else { [lon,lat] = events[0]?.book===events.at(-1)?.book ? point(selected.place) : [10,34]; }
     paint();
@@ -226,19 +234,73 @@ function createChart(canvas, places, onPin) {
     cx=width/2;cy=height/2+(width<545?11:0);
     radius=Math.max(50,Math.min(width-58,height-(width<545?100:70))/2);
     if(flat&&fitted)fit(names());
+    else if(flat)mapScale=clamp(mapScale,minimum(),maximum());
     paint();
   }
-  function magnify(k){
+  function explore(){
+    onExplore();
     cancelAnimationFrame(animation);
-    if(flat){mapScale=clamp(mapScale*k,Math.max(width/6.28,70),95000);fitted=false;}
-    else zoom=clamp(zoom*k,1,32);
+    hovered='';
+    canvas.title='';
+  }
+  function setScale(value){
+    const size=clamp(value,minimum(),maximum());
+    if(flat)mapScale=size;
+    else zoom=size/radius;
+    fitted=false;manualZoom=true;
     paint();
+  }
+  // Keep a geographic point under the pointer, or under the moving midpoint
+  // between two fingers. An orthographic globe requires a rotation as it grows.
+  function zoomAt(k,from,to=from){
+    if(!Number.isFinite(k)||k<=0||!width)return;
+    explore();
+    const old=scaleNow();
+    const next=clamp(old*k,minimum(),maximum());
+    if(flat) {
+      lon=wrap(lon+((from.x-cx)/old-(to.x-cx)/next)/rad);
+      lat=clamp(inverse(merc(lat)+(cy-from.y)/old-(cy-to.y)/next),-84,84);
+    } else if(Math.hypot(from.x-cx,from.y-cy)<old){
+      const anchor=projection().invert([from.x,from.y]);
+      const x=(to.x-cx)/next, y=(cy-to.y)/next;
+      if(x*x+y*y<1){
+        const z=Math.sqrt(1-x*x-y*y);
+        const offset=Math.atan2(y,z);
+        const angle=Math.asin(clamp(Math.sin(anchor[1]*rad)/Math.hypot(y,z),-1,1));
+        // There can be two rotations near a pole. Use the closest valid one.
+        const options=[angle-offset,Math.PI-angle-offset,-Math.PI-angle-offset]
+          .map(a=>a/rad).filter(a=>Math.abs(a)<=90);
+        if(options.length){
+          lat=options.sort((a,b)=>Math.abs(a-lat)-Math.abs(b-lat))[0];
+          lon=wrap(anchor[0]-Math.atan2(x,z*Math.cos(lat*rad)-y*Math.sin(lat*rad))/rad);
+        }
+      }
+    }
+    setScale(next);
+  }
+  function magnify(k) {
+    // On the initial overview, keep the selected stop in sight as the user
+    // zooms in. After a pan, the centre of the view is the new focal point.
+    const target=(!manualZoom&&!trace&&k>1)&&pins.find(p=>p.name===selected.place);
+    if(target){[lon,lat]=point(selected.place);}
+    zoomAt(k,{x:cx,y:cy});
+  }
+  function setZoom(percent) {
+    const target=minimum()*(maximum()/minimum())**(clamp(percent,0,100)/100);
+    magnify(target/scaleNow());
+  }
+  function focusPlace(){
+    explore();
+    [lon,lat]=point(selected.place);
+    // At this scale the Sluis, Damme and Bruges markers separate clearly.
+    setScale(Math.max(scaleNow(),Math.max(14000,radius*84)*(flat?Math.cos(lat*rad):1)));
   }
   function pan(dx,dy) {
-    cancelAnimationFrame(animation);
-    lon=wrap(lon-dx/scale/rad);
-    lat=flat ? clamp(inverse(merc(lat)+dy/scale),-78,78) : clamp(lat+dy/scale/rad,-88,88);
-    fitted=false;paint();
+    explore();
+    const s=scaleNow();
+    lon=wrap(lon-dx/s/rad);
+    lat=flat ? clamp(inverse(merc(lat)+dy/s),-84,84) : clamp(lat+dy/s/rad,-89.9,89.9);
+    fitted=false;manualZoom=true;paint();
   }
   function hit(e){
     const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
@@ -246,34 +308,18 @@ function createChart(canvas, places, onPin) {
     return pins.find(({rect:b})=>b&&x>b[0]&&x<b[0]+b[2]&&y>b[1]&&y<b[1]+b[3])
       || pins.filter(p=>dist(p)<14).sort((a,b)=>dist(a)-dist(b))[0];
   }
-  canvas.onpointerdown=e=>{
-    if(!e.isPrimary)return;
-    canvas.setPointerCapture(e.pointerId);
-    drag={x:e.clientX,y:e.clientY,moved:false};
-  };
-  canvas.onpointermove=e=>{
-    if(!e.isPrimary)return;
-    if(drag) {
-      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-      if(!drag.moved&&Math.hypot(dx,dy)<4)return;
-      drag={x:e.clientX,y:e.clientY,moved:true};hovered='';pan(dx,dy);
-    } else if(e.pointerType==='mouse'){
-      const n=hit(e)?.name||'';
-      if(n!==hovered){hovered=n;canvas.style.cursor=n?'pointer':'grab';canvas.title=n;paint();}
+  mapGestures(canvas,{zoomAt,pan,minimum,maximum,scaleNow,hit,onPin,
+    inside:pt=>flat||Math.hypot(pt.x-cx,pt.y-cy)<=scaleNow(),
+    hover(name){
+      if(name===hovered)return;
+      hovered=name;canvas.style.cursor=name?'pointer':'grab';canvas.title=name;paint();
     }
-  };
-  canvas.onpointerleave=()=>{hovered='';paint();};
-  canvas.onpointerup=e=>{
-    if(!drag||!e.isPrimary)return;
-    const name=!drag.moved && hit(e)?.name;
-    drag=null;hovered='';
-    if(name)onPin(name);
-  };
-  canvas.onpointercancel=()=>{drag=null;};
+  });
   canvas.onkeydown=e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
     const direction={ArrowLeft:[36,0],ArrowRight:[-36,0],ArrowUp:[0,36],ArrowDown:[0,-36]}[e.key];
     if(direction)pan(...direction);
-    else if(e.key==='Home')reset();
+    else if(e.key==='Home'){explore();reset();}
     else if(['+','=','-'].includes(e.key))magnify(e.key==='-'?1/1.6:1.6);
     else return;
     e.preventDefault();
@@ -287,13 +333,23 @@ function createChart(canvas, places, onPin) {
       if(wasTrace||!move)reset();else {fitted=false;fly(event.place);}
     },
     map(isFlat,nearby=false,pair=null) {
+      if(manualZoom && flat!==isFlat && !trace && !nearby && !pair){
+        // Preserve the local scale near the centre when changing projection.
+        const c=Math.max(.1,Math.cos(lat*rad));
+        const equivalent=scaleNow()*(isFlat?c:1/c);
+        flat=isFlat;
+        if(flat)lat=clamp(lat,-84,84);
+        cancelAnimationFrame(animation);
+        setScale(equivalent);
+        return;
+      }
       flat=isFlat; trace=pair; reset();
       if(nearby) {
         const p=point(selected.place);
         const nearest=names().sort((a,b)=>geo.distance(p,point(a))-geo.distance(p,point(b))).slice(0,6);
-        fit(nearest); mapScale=Math.min(mapScale,24000);
+        fit(nearest); setScale(Math.min(mapScale,24000));
       }
     },
-    magnify,reset
+    magnify,reset,setZoom,focusPlace
   };
 }

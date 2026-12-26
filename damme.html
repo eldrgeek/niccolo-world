@@ -40,7 +40,7 @@
   </div>
   <div id="mapBox" class="plate" hidden>
     <div class="engraving">
-    <svg id="map" viewBox="0 0 640 510" role="img" aria-label="Schematic route from Sluys through Damme to Bruges. See the place buttons below.">
+    <svg id="map" tabindex="0" aria-describedby="lockHelp" viewBox="0 0 640 510" role="img" aria-label="Schematic route from Sluys through Damme to Bruges. See the place buttons below.">
     <defs>
      <pattern id="field" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
       <path stroke="#887948" stroke-width="0.75" d="M0 12h28M12 0v12M21 12v16" opacity=".24" fill="none"/>
@@ -90,6 +90,15 @@
     <g id="message"><circle r="18" fill="#8a292b" stroke="#fff" stroke-width="2"/><use href="#mail" width="21" height="21" x="-10.5" y="-10.5" fill="none" stroke="white" stroke-width="1.7"/></g>
     </svg>
     </div>
+    <div class="lock-tools" role="group" aria-label="Zoom the route">
+      <label for="lockZoom">Zoom</label>
+      <button id="lockOut" aria-label="Zoom out">−</button>
+      <input type="range" id="lockZoom" min="1" max="8" step="0.1" value="1">
+      <button id="lockIn" aria-label="Zoom in">+</button>
+      <span id="lockLevel" aria-hidden="true">1×</span>
+      <button id="lockReset">Reset</button>
+    </div>
+    <div id="lockHelp">Scroll or pinch to zoom · Drag to move</div>
     <div id="places" aria-label="Explore a place"></div>
     <div id="mapKey"></div>
   </div>
@@ -100,6 +109,8 @@
 <dialog id="folio" aria-labelledby="dt"><button id="close" aria-label="Close">×</button><div id="text"></div></dialog>
 <noscript>This study needs JavaScript. Open the file in your browser to follow a message from Damme to Bruges.</noscript>
 <script src="content/dispatch.js"></script>
+<script src="map-input.js"></script>
+<script src="lock-map.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

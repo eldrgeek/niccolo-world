@@ -46,6 +46,8 @@ function paintMap(){
   const ride = path==='rider';
   const desk=path && reader.clerk;
   const at = [[515,148],[330,277],[124,401]];
+  if(path)lockView.reset();
+  else lockView.focus(...at[place]);
   moveMark('here',desk&&step<2?at[2]:!path?at[place]:null);
   moveMark('freight',path&&(!desk||step===2)?[[330,277],[233,336],[124,401]][step]:null);
   moveMark('message',path&&(!desk||current().scene.knows)?(ride?[[294,313],[116,443],[116,443]]:[[351,310],[254,369],[145,434]])[step]:null);

@@ -26,7 +26,15 @@ function init(data) {
     const matches=visible().filter(e=>e.place===name);
     if(matches.length===1)go(matches[0]);
     else if(matches.length)openIndex(name);
-  });
+  },({percent,factor})=>{
+    const display=Number(factor.toFixed(factor<10?1:0))+'×';
+    $('zoom').value=percent;
+    $('zoom').setAttribute('aria-valuetext',display);
+    $('zoom').style.setProperty('--filled',percent+'%');
+    $('level').textContent=display;
+    $('minus').disabled=percent<=0;
+    $('plus').disabled=percent>=100;
+  },pause);
   const visible=()=>single?items.filter(e=>e.book===current.book):items;
   const bookName=i=>roman[i]+' · '+books[i].title;
   const tell=message=>{$('announce').textContent=message;};
@@ -34,7 +42,8 @@ function init(data) {
   const setMode=()=>{
     $('round').setAttribute('aria-pressed',String(!flat));
     $('flat').setAttribute('aria-pressed',String(flat));
-    document.querySelector('.help').textContent=flat?'Drag to pan · Select a pin':'Drag to turn · Select a pin';
+    document.querySelector('.help').textContent='Drag to '+(flat?'pan':'turn')+' · Scroll or pinch to zoom';
+    $('near').disabled=false;
     $('earth').setAttribute('aria-label','Interactive '+(flat?'map':'globe')+'. Arrow keys pan. Plus and minus zoom. Home resets. Use Timeline for all stops.');
     $('legend').textContent='Scene changes, approximate';
   };
@@ -85,6 +94,7 @@ function init(data) {
     $('date').textContent=e.date;
     $('chapter').textContent=eventLabel(e);
     $('town').textContent=e.place;
+    $('near').lastElementChild.textContent='Zoom to '+e.place;
     $('town').classList.toggle('long',e.place.length>13);
     $('story').textContent=e.note;
     $('inside').hidden=e.book!==1||e.chapter!==1;
@@ -208,6 +218,7 @@ function init(data) {
   $('trace').onclick=()=>{
     const pair=[$('from').value,$('to').value];
     $('measurements').close();mode(true,false,pair);
+    $('near').disabled=true;
     $('legend').textContent=$('distance').textContent.split(' · ')[0]+' · direct arc';
     document.querySelector('.help').textContent='Select Map to return';
   };
@@ -227,8 +238,10 @@ function init(data) {
     $('scope').textContent=single?'✓ This book only':'This book only';
     go(current,false);
   };
-  $('plus').onclick=()=>chart.magnify(1.65);
-  $('minus').onclick=()=>chart.magnify(1/1.65);
+  $('plus').onclick=()=>chart.magnify(1.75);
+  $('minus').onclick=()=>chart.magnify(1/1.75);
+  $('zoom').oninput=()=>chart.setZoom(Number($('zoom').value));
+  $('near').onclick=()=>chart.focusPlace();
   $('recenter').onclick=()=>mode(flat);
   $('prev').onclick=()=>{pause();go(items[position-1]);};
   $('next').onclick=()=>{pause();go(items[position+1]);};

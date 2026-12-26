@@ -90,7 +90,7 @@ test('Both projections, local zoom and the dividers run with the bundled land da
   const canvas={clientWidth:370,clientHeight:417,getContext:()=>context};
   const box={d3,window:{},document:{createElement:()=>canvas},matchMedia:()=>({matches:true}),ResizeObserver:class{observe(){}},
     requestAnimationFrame:fn=>queue.push(fn),cancelAnimationFrame:noop};
-  vm.runInNewContext(read('content/land.js')+'\n'+read('chart.js'),box);
+  vm.runInNewContext(read('content/land.js')+'\n'+read('map-input.js')+'\n'+read('chart.js'),box);
   const chart=box.createChart(canvas,places,noop);
   const draw=()=>{paths=0;while(queue.length)queue.shift()();assert.ok(paths>0);};
   chart.set(events,events[0],false);draw();

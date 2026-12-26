@@ -97,3 +97,14 @@ textarea{width:100%;padding:11px;border:1px solid var(--rule);background:#fffcf6
 @media(max-width:400px){nav{font-size:13px;gap:1px}nav button{padding-left:2px;padding-right:2px}}
 
 a.brand{text-decoration:none;color:inherit}
+#map{touch-action:none;user-select:none;cursor:grab}
+#map:active{cursor:grabbing}
+#map:focus-visible{outline:3px solid #16849a;outline-offset:-4px}
+.lock-tools{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 10px 3px;font:500 15px/1.4 var(--sans)}
+.lock-tools button{min-height:42px;min-width:42px;border:1px solid var(--rule);border-radius:4px;padding:3px 9px;font-size:22px;color:var(--wine)}
+.lock-tools button:disabled{opacity:.45;cursor:default;text-decoration:none}
+#lockReset{font-size:15px}
+#lockZoom{accent-color:var(--wine);height:38px;min-width:40px;max-width:245px;flex:1;cursor:pointer}
+#lockLevel{min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+#lockHelp{font:14px/1.5 var(--sans);text-align:center;color:var(--mute)}
+@media(max-width:410px){.lock-tools{gap:4px;padding-inline:5px;font-size:14px}.lock-tools button{padding:3px 6px}#lockLevel{min-width:34px}}

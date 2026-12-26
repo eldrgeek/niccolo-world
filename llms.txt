@@ -4,11 +4,11 @@
 
 ## Begin here
 
-- [Contributor page](https://eldrgeek.github.io/niccolo-world/contribute.html) creates a brief and one-scene JSON download. To work with a particular stop append #stop=1-01 or its stable ID.
+- [Contributor page](https://eldrgeek.github.io/niccolo-world/contribute.html) helps readers write a note, copy a message for an AI or pass along a single scene. The downloadable JSON file is under “For anyone helping with the website”. To work with a particular stop append #stop=1-01 or its stable ID.
 - [Agent instructions](https://raw.githubusercontent.com/eldrgeek/niccolo-world/main/AGENTS.md) describe the scope, evidence and checks.
 - [Contribution guide](https://raw.githubusercontent.com/eldrgeek/niccolo-world/main/CONTRIBUTING.md) includes the data format, checks and review process.
 - [GitHub](https://github.com/eldrgeek/niccolo-world) accepts issues and pull requests.
-- [Propose a note](https://github.com/eldrgeek/niccolo-world/issues/new?template=atlas.yml) with a spoiler-free title.
+- [Propose a note](https://github.com/eldrgeek/niccolo-world/issues/new?template=reader.yml) with a spoiler-free title. Questions and imagined points of view are welcome.
 
 ## Evidence and data
 

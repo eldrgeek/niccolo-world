@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const dir = require('node:path').resolve(__dirname,'..');
 const read = name => fs.readFileSync(dir+'/'+name,'utf8');
-const html=read('index.html');
+const html=read('damme.html');
 
 function screen() {
   const dom=new Map();

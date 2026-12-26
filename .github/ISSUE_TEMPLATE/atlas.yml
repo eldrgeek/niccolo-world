@@ -1,0 +1,48 @@
+name: Atlas note
+description: Add or correct a stop, historical detail, object or map pin in any of the eight volumes.
+body:
+  - type: markdown
+    attributes:
+      value: "Use a spoiler-free title. Mark the reading limit first. Everything you submit here is public."
+  - type: input
+    id: scene
+    attributes:
+      label: Scene or proposed location
+      description: Include the link or stop ID and the last book and chapter needed to read this safely.
+      placeholder: "1-01 · Niccolò Rising · chapter 1 · Sluys"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of contribution
+      options:
+        - New timeline stop
+        - Correction or alternative reading
+        - Place or coordinate
+        - Historical source or object
+        - Imagined scene
+        - Site improvement
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should we add or change?
+      description: Use original wording. For news, distinguish when events happened from when people heard about them.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and uncertainty
+      description: Give a chapter, edition or stable link. For art give the creator and permission terms. Explain any limits on what you verified.
+    validations:
+      required: true
+  - type: textarea
+    id: review
+    attributes:
+      label: Credit and checks
+      description: Mention AI help, checks you did yourself and how to credit you. Keep private details out.
+    validations:
+      required: true

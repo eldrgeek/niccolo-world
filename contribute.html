@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contribute · The World of Niccolò</title>
+<link rel="stylesheet" href="atlas.css">
+<script defer src="contribute.js"></script>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><defs> <symbol id="rose" viewBox="0 0 80 80">
+  <g stroke="currentColor" fill="none"><circle cx="40" cy="40" r="29"/><circle cx="40" cy="40" r="25" stroke-dasharray="2 3.24"/>
+  <path d="M40 1L46 31L66 14L49 34L79 40L49 46L66 66L46 49L40 79L34 49L14 66L31 46L1 40L31 34L14 14L34 31Z"/>
+  <path fill="currentColor" d="M40 2V40L34 31ZM78 40H40L49 34ZM40 78V40L46 49ZM2 40H40L31 46ZM15 15L40 40L31 34ZM65 15L40 40L46 31ZM65 65L40 40L49 46ZM15 65L40 40L34 49Z"/>
+  <circle fill="#faf1dd" r="4" cx="40" cy="40"/></g>
+ </symbol>
+</defs></svg>
+<header class="mast">
+  <a href="./" class="brand"><svg aria-hidden="true"><use href="#rose"/></svg><span>The World of <em>Niccolò</em><small>A tribute to Dorothy Dunnett</small></span></a>
+  <nav aria-label="Contributors"><a id="return" href="./">← Atlas</a><a href="https://github.com/eldrgeek/niccolo-world/blob/main/CONTRIBUTING.md">Guide ↗</a><a href="https://github.com/eldrgeek/niccolo-world">GitHub ↗</a></nav>
+</header>
+<main class="text">
+  <div class="intro">
+    <div class="kicker">A community atlas</div>
+    <h1>Bring one clue.</h1>
+    <p>Did we miss a stop? Can you locate a workshop, date a letter, or tell us what a merchant could have known that morning? A chapter reference and a few sentences are enough to begin.</p>
+    <div class="context" id="context">Choose a <a href="./">scene on the atlas</a> to bring its details here.</div>
+  </div>
+  <section class="columns">
+    <div>
+      <h2>With your own AI</h2>
+      <p>Copy this brief into your assistant. It can research a question, draft a note or prepare a change to the site. Review its sources before sharing.</p>
+      <label for="kind">What would you like to add?</label>
+      <select id="kind">
+        <option>Check this scene or correct its map pin</option>
+        <option>Add a missing stop to the timeline</option>
+        <option>Find a period map or object we can show</option>
+        <option>Investigate what someone knew and when</option>
+        <option>Improve the atlas code or accessibility</option>
+      </select>
+      <label for="brief">Brief for your AI</label>
+      <textarea id="brief" rows="7" readonly>Read https://github.com/eldrgeek/niccolo-world/blob/main/AGENTS.md and help me propose one sourced change to the atlas for review.</textarea>
+      <div class="actions"><button id="copy" class="cta">Copy brief</button><a id="packet" hidden download>Download stop JSON</a></div>
+      <p id="feedback" role="status" class="fine"></p>
+    </div>
+    <div>
+      <h2>Share a finding</h2>
+      <p>Anyone with a GitHub account can <a id="suggest" href="https://github.com/eldrgeek/niccolo-world/issues/new?template=atlas.yml">open a research note</a>. No code required. The form is public once submitted.</p>
+      <ol>
+        <li>Keep the title free of spoilers. Give the book, chapter and location in the form.</li>
+        <li>Use your own words. Separate what the novel says from historical evidence and your interpretation.</li>
+        <li>Include a page or link, your uncertainties, any AI help and what you checked yourself.</li>
+      </ol>
+      <a id="draft" class="cta" href="https://github.com/eldrgeek/niccolo-world/issues/new?template=atlas.yml">Draft on GitHub ↗</a>
+      <p class="fine">You review and submit the note. A maintainer can then check the evidence and merge a change.</p>
+    </div>
+  </section>
+  <section class="develop">
+    <h2>Build a change together</h2>
+    <p>Fork <a href="https://github.com/eldrgeek/niccolo-world">the repository</a>, follow the <a href="https://github.com/eldrgeek/niccolo-world/blob/main/CONTRIBUTING.md">contributor guide</a>, run the checks and open a pull request. Your AI can start with the <a href="llms.txt">project index</a> or <a href="https://github.com/eldrgeek/niccolo-world/blob/main/AGENTS.md">agent instructions</a>.</p>
+    <p class="fine"><a href="content/atlas.json">Complete atlas data (JSON)</a> contains spoilers for all eight novels. For a single scene use the download above. Never put private notes, credentials, book scans or long excerpts in an issue or pull request.</p>
+  </section>
+</main>
+</body>
+</html>

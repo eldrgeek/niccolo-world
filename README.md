@@ -2,11 +2,17 @@
 
 An independent reader-built tribute to Dorothy Dunnett’s *House of Niccolò*.
 
-[Explore the pilot on GitHub Pages](https://eldrgeek.github.io/niccolo-world/) · [Contribute a research note](https://github.com/eldrgeek/niccolo-world/issues/new?template=research.yml)
+[Explore the atlas](https://eldrgeek.github.io/niccolo-world/) · [At the lock](https://eldrgeek.github.io/niccolo-world/damme.html) · [Contribute with your AI](https://eldrgeek.github.io/niccolo-world/contribute.html) · [Submit a note](https://github.com/eldrgeek/niccolo-world/issues/new?template=atlas.yml)
+
+Choose any of the eight books, search for a place or person, or play the journey. The globe and flat chart share a series of reader-selected scenes. The dividers compare distances. The connections mark changes of scene and can switch travellers. The dates and pins are working readings open to correction. Choose a reading limit before exploring to hide later books. The default atlas shows the whole series.
+
+The [timeline data](content/atlas.json) and external discussions contain spoilers. [Contributing](CONTRIBUTING.md) explains how to check a scene, add a place and propose an edit. [Agent instructions](AGENTS.md) and [llms.txt](llms.txt) provide starting points for assistants. No keys, AI provider or database are required.
+
+## One afternoon at Damme
 
 **Can a letter change the fate of a bale of cloth?** In this five-minute pilot you’re on a boat at Damme in September 1459. You decide how to get word to Bruges. From above, you can watch the letter and cargo move. Sit down at the clerk’s desk and everything that hasn’t reached Bruges disappears.
 
-For offline use, download the project and open **index.html** in a browser. No installation, sign-in or AI subscription is needed. Source links open external sites that may contain spoilers.
+For the offline pilot, download the project and open **damme.html** in a browser. To run the entire atlas locally, serve the folder with `python3 -m http.server 8000` and visit http://localhost:8000/. No installation, sign-in or AI subscription is needed. Source links open external sites that may contain spoilers.
 
 ## Try it with two readers
 
@@ -25,8 +31,9 @@ See [A world in one afternoon](VISION.md) for the design, comparable projects, s
 
 - [content/dispatch.js](content/dispatch.js) holds evidence notes, places and two possible courses of the afternoon. Read it first.
 - [app.js](app.js) selects the viewpoint, places the cargo and message on the chart, and synthesizes water and a bell when requested.
-- [index.html](index.html) holds the accessible controls and an original SVG route diagram. [style.css](style.css) sets the layout.
-- Run `node export.js` to create a self-contained HTML copy for a reading group.
+- [index.html](index.html), [reader.js](reader.js), [chart.js](chart.js) and [atlas.css](atlas.css) render the atlas. [contribute.js](contribute.js) creates the selected-stop brief and download in the browser.
+- [damme.html](damme.html) holds the accessible controls and an original SVG route diagram. [style.css](style.css) sets the layout.
+- Run `node export.js` to create a self-contained HTML copy of the Damme pilot for a reading group.
 - Run `node --test tests/*.test.js` with Node 22 or later. Tests cover the evidence filters, the clerk’s knowledge, both paths, the return from a port and the research prompt. Interface tests use simulated elements. They do not render a browser.
 - [AGENTS.md](AGENTS.md) is a short guide for an AI working alongside a contributor. The [research note](.github/ISSUE_TEMPLATE/research.yml) is ready for use in a GitHub repository with Issues enabled.
 

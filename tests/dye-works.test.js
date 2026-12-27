@@ -33,7 +33,7 @@ test('Each workshop object reaches a sourced journey without loading the chronol
 });
 
 // Exercise the actual scripts with the same small DOM technique used for the Damme pilot.
-function room(width=340,hash=''){
+function room(width=340,hash='',search='?stop=1-01'){
   class Element {
     children=[];dataset={};style={};hidden=false;attrs={};offsetHeight=26;offsetWidth=85;
     setAttribute(k,v){this.attrs[k]=v;}
@@ -48,7 +48,8 @@ function room(width=340,hash=''){
   }
   const nodes=new Map([...html.matchAll(/\sid="([^"]+)"/g)].map(m=>[m[1],new Element()]));
   const get=id=>{assert.ok(nodes.has(id),id);return nodes.get(id);};
-  const location={hash,search:'?stop=1-01'};
+  const location={hash,search};
+  get('atlas').href='atlas.html';
   const document={getElementById:get,createElement:()=>new Element(),querySelectorAll:()=>[],querySelector:()=>new Element()};
   const env={document,location,history:{pushState(a,b,tag){location.hash=tag;}},URLSearchParams,
     devicePixelRatio:1,matchMedia:()=>({matches:width<=810}),ResizeObserver:class{observe(){}},window:{addEventListener(){}}
@@ -58,7 +59,7 @@ function room(width=340,hash=''){
     assert.ok(Number.isFinite(x+y));drawing++;
   }},{get:(t,k)=>t[k]||(()=>{})});
   Object.assign(get('sea'),{clientWidth:width,clientHeight:Math.round(width*.75),getContext:()=>ctx});
-  const scripts=[...html.matchAll(/<script defer src="([^"]+)"/g)].map(m=>read(m[1]));
+  const scripts=[...html.matchAll(/<script defer src="([^"]+)"/g)].map(m=>read(m[1].split('?')[0]));
   vm.runInNewContext(scripts.join('\n'),env);
   return {get,location,drawn:()=>drawing};
 }
@@ -105,4 +106,11 @@ test('Map deep links, place controls and keyboard redraw at narrow and wide size
     assert.equal(get('title').textContent,'Burgundian black');
   }
   assert.equal(room(340,'#bogus/constructor/900').get('title').textContent,objects[0].title);
+});
+
+test('The letter opens the room directly and the Atlas link works without a scene',()=>{
+  assert.ok(read('index.html').includes('<a href="dye-works.html">Charetty dye works</a>'));
+  for(const hash of ['', '#crystals', '#crystals/alum/5']){
+    assert.equal(room(390,hash,'').get('atlas').href,'atlas.html');
+  }
 });

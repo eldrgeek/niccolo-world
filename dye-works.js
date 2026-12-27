@@ -4,7 +4,7 @@ const {objects,routes,sources}=dyeWorks;
 const mapView=tradeMap(byId('sea'),byId('labels'));
 let object,route,step;
 const returnId=new URLSearchParams(location.search).get('stop');
-if(/^[a-z0-9-]+$/.test(returnId))byId('atlas').href=byId('home').href='./#stop='+returnId;
+if(/^[a-z0-9-]+$/.test(returnId))byId('atlas').href='atlas.html#stop='+returnId;
 
 function button(parent,text,click){
   const b=document.createElement('button');

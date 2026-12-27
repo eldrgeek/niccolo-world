@@ -10,7 +10,9 @@ const html=read('dye-works.html');
 test('Each workshop object reaches a sourced journey without loading the chronology',()=>{
   assert.equal(new Set(objects.map(o=>o.id)).size,objects.length);
   assert.doesNotMatch(html,/atlas\.json|reader\.js/);
-  assert.match(read('index.html'),/href="dye-works.html"/);
+  assert.match(read('index.html'),/href="dye-works.html#crystals"/);
+  assert.match(read('atlas.html'),/href="dye-works.html"/);
+  assert.match(html,/href="atlas.html"/);
   for(const o of objects){
     assert.ok(o.routes.length && o.routes.every(id=>routes[id]));
     assert.ok(o.at.every(v=>v>0&&v<100));
@@ -62,7 +64,7 @@ function room(width=340,hash=''){
 }
 test('Each marker, swatch and source panel works. Each journey returns to its object.',()=>{
   const {get,location}=room();
-  assert.equal(get('atlas').href,'./#stop=1-01');
+  assert.equal(get('atlas').href,'atlas.html#stop=1-01');
   objects.forEach((o,i)=>{
     get('pins').children[i].onclick();
     assert.equal(get('title').textContent,o.title);

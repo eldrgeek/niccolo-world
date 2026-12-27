@@ -4,6 +4,8 @@
 
 ## Begin here
 
+- [Introduction](https://eldrgeek.github.io/niccolo-world/) explains why a reader started the project. The [interactive atlas](https://eldrgeek.github.io/niccolo-world/atlas.html) opens to all eight volumes unless a reading limit is saved.
+
 - [Contributor page](https://eldrgeek.github.io/niccolo-world/contribute.html) helps readers write a note, copy a message for an AI or pass along a single scene. The downloadable JSON file is under “For anyone helping with the website”. To work with a particular stop append #stop=1-01 or its stable ID.
 - [Agent instructions](https://raw.githubusercontent.com/eldrgeek/niccolo-world/main/AGENTS.md) describe the scope, evidence and checks.
 - [Contribution guide](https://raw.githubusercontent.com/eldrgeek/niccolo-world/main/CONTRIBUTING.md) includes the data format, checks and review process.

@@ -84,7 +84,7 @@ function start(data) {
     if(!note.value || note.value===lastBeginning)note.value=lastBeginning=object?.question||'';
     el('context').textContent=packet?citation(packet):'About the series';
     el('change').textContent=packet?'Change scene':'Choose a scene';
-    el('return').href=packet?'./#stop='+id:'./';
+    el('return').href=packet?'atlas.html#stop='+id:'atlas.html';
     el('suggest').href=formFor(packet,'',true).href;
     choice.value=packet?id:'';
     const index=packet?packet.stop.book-1:0;

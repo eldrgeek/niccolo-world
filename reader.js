@@ -101,7 +101,7 @@ function init(data) {
     $('local').hidden=!$('inside').hidden;
     $('local').firstChild.textContent='Map nearby stops ';
     $('share').lastElementChild.textContent='Copy link';
-    $('workshop').href='dye-works.html?stop='+e.id;
+    $('workshopObject').href=$('workshop').href='dye-works.html?stop='+e.id;
     $('join').href=$('correct').href='contribute.html'+tag;
     $('prev').disabled=position===0;
     $('next').disabled=position===items.length-1;
@@ -268,5 +268,5 @@ else fetch('content/atlas.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Erro
   $('notice').hidden=true;
 }).catch(error=>{
   console.error(error);$('reader').hidden=true;
-  $('notice').innerHTML='The atlas could not load. <a href="./">Retry</a> or <a href="damme.html">visit Damme</a>. For downloaded copies, serve this folder over HTTP as described in the README.';
+  $('notice').innerHTML='The atlas could not load. <a href="atlas.html">Retry</a> or <a href="damme.html">visit Damme</a>. For downloaded copies, serve this folder over HTTP as described in the README.';
 });

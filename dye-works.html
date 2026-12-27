@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Charetty dye works · The World of Niccolò</title>
+<meta name="description" content="Visit an imagined dye works in fifteenth-century Bruges. Try a colour on wool and trace five trade routes back to fields, mines and workshops.">
+<link rel="stylesheet" href="atlas.css?v=5">
+<link rel="stylesheet" href="dye-works.css">
+<script defer src="content/land.js"></script>
+<script defer src="map-input.js"></script>
+<script defer src="content/dye-works.js"></script>
+<script defer src="trade-map.js"></script>
+<script defer src="dye-works.js"></script>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="rose" viewBox="0 0 80 80">
+  <g stroke="currentColor" fill="none"><circle cx="40" cy="40" r="29"/><circle cx="40" cy="40" r="25" stroke-dasharray="2 3.24"/>
+  <path d="M40 1L46 31L66 14L49 34L79 40L49 46L66 66L46 49L40 79L34 49L14 66L31 46L1 40L31 34L14 14L34 31Z"/>
+  <path fill="currentColor" d="M40 2V40L34 31ZM78 40H40L49 34ZM40 78V40L46 49ZM2 40H40L31 46ZM15 15L40 40L31 34ZM65 15L40 40L46 31ZM65 65L40 40L49 46ZM15 65L40 40L34 49Z"/>
+  <circle fill="#faf1dd" r="4" cx="40" cy="40"/></g>
+ </symbol>
+
+</defs></svg>
+<a class="skip" href="#workshop">Skip to workshop</a>
+<header class="mast">
+  <a href="./" id="home" class="brand"><svg aria-hidden="true"><use href="#rose"/></svg><span>The World of <em>Niccolò</em><small>A tribute to Dorothy Dunnett</small></span></a>
+  <nav aria-label="Explore">
+    <a id="atlas" href="atlas.html">Atlas</a>
+    <a href="damme.html">At the lock <span aria-hidden="true">↗</span></a>
+    <a href="dye-works.html" aria-current="page">Dye works</a>
+    <a class="contrib" href="contribute.html">Contribute <b aria-hidden="true">+</b></a>
+  </nav>
+</header>
+<main id="workshop">
+  <div class="intro">
+    <div>
+      <div class="kicker">Atlas of technology &nbsp; / &nbsp; Bruges, 15th century</div>
+      <h1>The Charetty dye works</h1>
+    </div>
+    <div class="switch" role="group" aria-label="View">
+      <button id="insideRoom" aria-pressed="true">Workshop</button>
+      <button id="goMap" aria-pressed="false">Trade routes</button>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to select objects and follow their journeys.</noscript>
+  <div class="exhibit">
+    <div class="display">
+      <div class="frame">
+        <div id="room">
+          <img src="assets/dye-works.webp" alt="Imagined Flemish workshop. A dyer raises blue cloth from a wooden vat. Wool, roots, crystals and a ledger lie beneath black, red and yellow cloth." width="1536" height="1024">
+          <div id="pins" role="group" aria-label="Objects in the room"></div>
+        </div>
+        <div id="chart" hidden>
+          <canvas id="sea" tabindex="0" aria-label="Trade map. Drag or use arrow keys to pan, plus and minus to zoom, Home to reset. Use the journey stops to visit each place."></canvas>
+          <div id="labels"></div>
+        </div>
+      </div>
+      <div id="roomTools" class="toolsRow">
+        <span>Choose a number to look closer.</span>
+        <button id="marks" aria-pressed="true">Hide numbers</button>
+        <button id="enlarge">Enlarge <span aria-hidden="true">⤢</span></button>
+      </div>
+      <div id="mapTools" class="toolsRow" hidden>
+        <span class="mapkey">Schematic route <i></i> Inferred leg</span>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="reset">Fit route</button>
+      </div>
+    </div>
+    <section id="notes" aria-labelledby="title">
+      <div id="metadata" class="kicker"></div>
+      <h2 id="title" tabindex="-1"></h2>
+      <p id="lead"></p>
+      <p id="storyText"></p>
+      <p id="aside"></p>
+      <div id="experiment" hidden>
+        <button id="trial" aria-pressed="false"><i aria-hidden="true"></i><span></span></button>
+        <p id="result" role="status"></p>
+      </div>
+      <div id="trace"></div>
+      <div id="journey" hidden>
+        <div id="stops" role="group" aria-label="Journey stops"></div>
+        <div class="directions">
+          <button id="previous">← Back</button>
+          <button id="next" class="cta"></button>
+        </div>
+        <p id="evidence" class="fine"></p>
+      </div>
+      <div class="utilities">
+        <button id="sources">Sources &amp; notes</button>
+        <button id="copy">Copy link</button>
+      </div>
+      <div id="spoken" class="sr" role="status"></div>
+    </section>
+    <div class="catalogue">
+      <div id="selection" role="group" aria-label="Objects by name"></div>
+      <div id="goods" role="group" aria-label="Choose a trade route" hidden></div>
+    </div>
+  </div>
+</main>
+<footer><span>An imagined workshop inspired by Dorothy Dunnett’s <i>Niccolò Rising</i>. The journeys draw on period trade records and regional evidence.</span>
+  <a href="contribute.html">Share a discovery</a>
+</footer>
+<dialog id="references" aria-labelledby="refTitle">
+  <div class="bar"><h2 id="refTitle">Sources &amp; notes</h2><button class="close" aria-label="Close">×</button></div>
+  <p>The Charetty firm belongs to the fiction. The room, its inventory and our examples are imagined. The colours are illustrative. The routes look back across the century, including years after the novel opens.</p>
+  <p>Read from Bruges towards the source. Solid lines connect places in a recorded trade or shipping plan. Dashes indicate a proposed connection. All tracks are schematic and the simplified Natural Earth coastline is modern.</p>
+  <div id="citations"></div>
+  <p class="fine">Text and code by OpenAI Codex. Illustration generated with OpenAI. <a href="https://github.com/eldrgeek/niccolo-world/blob/main/CREDITS.md">Full credits</a></p>
+</dialog>
+<dialog id="lightbox" aria-label="Workshop illustration">
+  <div class="bar"><button id="magnify">Show full size</button><button class="close" aria-label="Close">×</button></div>
+  <div tabindex="0" aria-label="Scrollable illustration"><img src="assets/dye-works.webp" alt="The imagined Charetty workshop without markers."></div>
+</dialog>
+</body>
+</html>

@@ -151,3 +151,14 @@ output{display:block;font-size:24px;color:var(--gold);margin:14px 0}
 .question a,#collection{font:500 15px/1.5 var(--sans)}
 #cabinet .fine{margin:15px 0 0}
 @media(max-width:1090px){.links{gap:10px 14px}.links button{font-size:13px}}
+
+/* Allow the atlas to include the workshop even on a small screen. */
+@media(max-width:1020px){
+ .mast:has(#workshop){flex-direction:column;gap:8px}
+ .mast:has(#workshop) nav{flex-wrap:wrap;justify-content:center;column-gap:clamp(9px,3vw,28px)}
+}
+@media(max-width:420px){
+ .mast:has(#workshop) nav{column-gap:10px;font-size:13px}
+ .mast:has(#workshop) .contrib{padding:6px}
+ .mast:has(#workshop) nav a span{display:none}
+}

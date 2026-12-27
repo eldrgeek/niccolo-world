@@ -19,3 +19,7 @@
 - [Credits](https://raw.githubusercontent.com/eldrgeek/niccolo-world/main/CREDITS.md) lists provenance and rights.
 
 Use the single-scene export for spoiler-limited work. The complete data and external discussions may reveal later material. Do not infer a journey or a historical date from adjacent scenes. Cite evidence and mark uncertainty. Give the reader your draft and checks before submitting anything on their behalf. Do not publish personal data, keys, private documents or book text.
+
+## Atlas of technology
+
+- [Charetty dye works](https://eldrgeek.github.io/niccolo-world/dye-works.html) is an imagined room without plot spoilers. [Workshop data and evidence](https://eldrgeek.github.io/niccolo-world/content/dye-works.js) are separate from the chronology. Links use #object or #object/route/one-based-stop, e.g. #black/alum/3. Routes trace materials backwards, with inferred legs and schematic bends. They do not establish fictional purchases.

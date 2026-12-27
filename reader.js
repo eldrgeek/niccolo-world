@@ -101,6 +101,7 @@ function init(data) {
     $('local').hidden=!$('inside').hidden;
     $('local').firstChild.textContent='Map nearby stops ';
     $('share').lastElementChild.textContent='Copy link';
+    $('workshopObject').href=$('workshop').href='dye-works.html?stop='+e.id;
     $('join').href=$('correct').href='contribute.html'+tag;
     $('prev').disabled=position===0;
     $('next').disabled=position===items.length-1;

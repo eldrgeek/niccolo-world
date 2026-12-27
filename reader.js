@@ -267,5 +267,5 @@ else fetch('content/atlas.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Erro
   $('notice').hidden=true;
 }).catch(error=>{
   console.error(error);$('reader').hidden=true;
-  $('notice').innerHTML='The atlas could not load. <a href="./">Retry</a> or <a href="damme.html">visit Damme</a>. For downloaded copies, serve this folder over HTTP as described in the README.';
+  $('notice').innerHTML='The atlas could not load. <a href="atlas.html">Retry</a> or <a href="damme.html">visit Damme</a>. For downloaded copies, serve this folder over HTTP as described in the README.';
 });

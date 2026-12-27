@@ -22,3 +22,10 @@ The objects in [the atlas](content/atlas.json) link to the collections or resear
 
 - [Natural Earth 1:50m land](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_land.geojson), [public domain](https://www.naturalearthdata.com/about/terms-of-use/). Simplified and encoded in content/land.js as per-ring longitude and latitude deltas in thousandths of a degree. Modern coastline only.
 - [D3 v3](https://github.com/d3/d3) by Mike Bostock. The vendored build reports 3.5.16 and retains its [BSD terms](vendor/D3-LICENSE.txt).
+
+## Introduction
+
+The letter is adapted from Mike’s notes, with editing and original additions by OpenAI Codex. The order for red cloth and the private letter are imagined examples. The swatches illustrate the questions and do not reproduce the York textile. The canal illustration is the Damme image credited above.
+
+- Penelope Walton, [*Textiles, Cordage and Raw Fibre from 16–22 Coppergate*](https://www.collections.yorkarchaeologicaltrust.co.uk/files/original/74494/GB2837-PUB-AY-17-05_Textiles-Cordage-and-Raw-fibre-from-16-22-Coppergate_Penelope-Walton.pdf#page=123), discussion of madder and textile 1417, 13th–14th centuries. The mordants are a possible explanation for the stripes. See also [John Munro on madder and alum](https://www.economics.utoronto.ca/public/workingPapers/UT-ECIPA-MUNRO-00-05.pdf#page=43), p. 41.
+- Ada Palmer on [“Big Wool” with Tyler Cowen](https://conversationswithtyler.com/episodes/ada-palmer/) and on [olive oil and the English wool trade with Paul Krugman](https://paulkrugman.substack.com/p/inventing-the-renaissance-ada-palmer). These are Palmer’s examples from interviews.

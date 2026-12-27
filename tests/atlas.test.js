@@ -71,7 +71,7 @@ test('Web continuations and the undated epilogue have explicit provenance',()=>{
   assert.doesNotMatch(events.find(e=>e.chapter==='Epilogue').date,/\d{4}/);
 });
 test('Every script control has a unique HTML target',()=>{
-  for(const [page,js,lookup] of [['index.html','reader.js',/\$\('([^']+)'\)/g],['contribute.html','contribute.js',/\bel\('([^']+)'\)/g]]){
+  for(const [page,js,lookup] of [['atlas.html','reader.js',/\$\('([^']+)'\)/g],['contribute.html','contribute.js',/\bel\('([^']+)'\)/g]]){
     const html=read(page), ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(new Set(ids).size,ids.length);
     for(const [,id] of read(js).matchAll(lookup))assert.ok(ids.includes(id),id);
@@ -111,4 +111,28 @@ test('Museum objects are sourced, linked to visible scenes and cover all eight v
   }
   assert.equal(bookSet.size,8);
   for(let cap=0;cap<=8;cap++)assert.ok(data.objects.some(o=>available(data,cap).some(e=>o.stop===e.id)));
+});
+
+test('The introduction keeps old bookmarks and reader notes pointing at the atlas',()=>{
+  const home=read('index.html');
+  for(const file of ['atlas.html','damme.html','contribute.html','welcome.css']){
+    assert.ok(home.includes('href="'+file+'"') && read(file).length>0,file);
+  }
+  let onHashChange;
+  const redirects=[];
+  const location={hash:'',search:'',replace:url=>redirects.push(url)};
+  const window={addEventListener:(name,fn)=>{if(name==='hashchange')onHashChange=fn;}};
+  const script=home.split('<script>')[1].split('</script>')[0];
+  const visit=()=>vm.runInNewContext(script,{location,window,URLSearchParams});
+  visit();
+  location.hash='#letter';
+  onHashChange();
+  assert.deepEqual(redirects,[]);
+  location.hash=new URL(packetFor(data,'1-01',0).scene).hash;
+  onHashChange();
+  assert.equal(redirects.pop(),'atlas.html#stop=1-01');
+  location.search='?via=group';
+  location.hash='#stop='+events.at(-1).id;
+  visit();
+  assert.equal(redirects.pop(),'atlas.html?via=group'+location.hash);
 });

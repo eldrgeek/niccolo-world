@@ -2,7 +2,7 @@
 
 An independent reader-built tribute to Dorothy Dunnett’s *House of Niccolò*.
 
-[Explore the atlas](https://eldrgeek.github.io/niccolo-world/) · [At the lock](https://eldrgeek.github.io/niccolo-world/damme.html) · [Share a thought](https://eldrgeek.github.io/niccolo-world/contribute.html) · [Submit a note](https://github.com/eldrgeek/niccolo-world/issues/new?template=reader.yml)
+[Introduction](https://eldrgeek.github.io/niccolo-world/) · [Explore the atlas](https://eldrgeek.github.io/niccolo-world/atlas.html) · [At the lock](https://eldrgeek.github.io/niccolo-world/damme.html) · [Share a thought](https://eldrgeek.github.io/niccolo-world/contribute.html) · [Submit a note](https://github.com/eldrgeek/niccolo-world/issues/new?template=reader.yml)
 
 Choose any of the eight books, search for a place or person, or play the journey. Scroll or pinch over the globe, flat map or Damme chart to zoom. Each view also has a slider, plus and minus buttons and a reset. Use **Zoom to** to see the selected place up close. The globe and flat chart share a series of reader-selected scenes. The dividers compare distances. Open **Objects** for a museum or archive record and a question you can investigate with your own AI. The connections mark changes of scene and can switch travellers. The dates and pins are working readings open to correction. Choose a reading limit before exploring to hide later books. The default atlas shows the whole series.
 
@@ -31,7 +31,8 @@ See [A world in one afternoon](VISION.md) for the design, comparable projects, s
 
 - [content/dispatch.js](content/dispatch.js) holds evidence notes, places and two possible courses of the afternoon. Read it first.
 - [app.js](app.js) selects the viewpoint, places the cargo and message on the chart, and synthesizes water and a bell when requested.
-- [index.html](index.html), [reader.js](reader.js), [chart.js](chart.js) and [atlas.css](atlas.css) render the atlas. [contribute.js](contribute.js) creates the selected-stop brief and download in the browser.
+- [index.html](index.html) and [welcome.css](welcome.css) introduce the project. Existing #stop= links still go directly to their scenes.
+- [atlas.html](atlas.html), [reader.js](reader.js), [chart.js](chart.js) and [atlas.css](atlas.css) render the atlas. [contribute.js](contribute.js) creates the selected-stop brief and download in the browser.
 - [damme.html](damme.html) holds the accessible controls and an original SVG route diagram. [style.css](style.css) sets the layout.
 - Run `node export.js` to create a self-contained HTML copy of the Damme pilot for a reading group.
 - Run `node --test tests/*.test.js` with Node 22 or later. Tests cover the evidence filters, the clerk’s knowledge, both paths, the return from a port and the research prompt. Interface tests use simulated elements. They do not render a browser.

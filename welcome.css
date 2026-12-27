@@ -1,0 +1,106 @@
+/* The masthead and compass rose are shared with the atlas. */
+body { background:var(--deep); }
+.mast,footer,.opening { width:min(92%,1400px); margin:auto; }
+main { width:100%; }
+.opening {
+  display:grid;
+  grid-template-columns:43% 1fr;
+  gap:5%;
+  margin-block:clamp(28px,4vw,72px);
+}
+.preface { align-self:center; font-size:clamp(19px,1.55vw,24px); line-height:1.44; }
+.rubric,.quay small {
+  color:var(--gold);
+  font:600 12px/1.5 var(--sans);
+  text-transform:uppercase;
+  letter-spacing:.18em;
+}
+h1 { margin:18px 0 26px; font-size:clamp(60px,6.4vw,104px); line-height:.96; }
+h1 em,.departure em { color:var(--gold); font-weight:400; }
+.preface p+p { margin-top:.74em; }
+.choices { display:flex; gap:16px 28px; flex-wrap:wrap; align-items:center; margin:28px 0 16px; }
+.choices a,.enter { font:600 16px/1.3 var(--sans); text-decoration:none; }
+.choices a:hover { text-decoration:underline; }
+.enter {
+  display:inline-flex;
+  align-items:center;
+  gap:20px;
+  border-radius:3px;
+  padding:14px 20px;
+  color:var(--deep);
+  background:var(--gold);
+}
+.enter:hover { color:#071c24; background:var(--paper); }
+.choices span,.enter span { font-size:1.3em; line-height:1; }
+.spoilers,.departure small { color:var(--pale); font:14px/1.55 var(--sans); }
+.spoilers { max-width:52ch; }
+.quay { position:relative; color:var(--paper); overflow:hidden; }
+.quay img { position:absolute; width:100%; height:100%; object-fit:cover; object-position:51% center; }
+.quay::after { content:""; position:absolute; inset:9px; border:1px solid #ffedbd9c; }
+.quay span {
+  position:absolute;
+  inset:auto 0 0;
+  background:linear-gradient(transparent,#03151cf0);
+  font-size:clamp(23px,2.25vw,36px);
+  padding:100px 32px 25px;
+}
+.quay b { font-weight:400; color:var(--gold); }
+.quay small { display:block; }
+.quay:hover b { margin-left:6px; }
+#letter { background:#f7f0df; color:#1b3034; padding:clamp(42px,6vw,96px) 6%; }
+.page { max-width:660px; margin:auto; font-size:clamp(20px,1.65vw,24px); line-height:1.6; }
+.page .rubric,.turn,.signature { color:#8b3828; }
+.page h2 { font-size:clamp(36px,3.8vw,60px); margin:1.2em 0 .5em; }
+.rubric+h2 { margin-top:.3em; }
+.page p+p { margin-top:1em; }
+.turn { font-size:1.34em; line-height:1.3; font-style:italic; }
+.page a { color:#105860; text-decoration-thickness:1px; }
+.page a:hover { color:#963d24; }
+.page :focus-visible { outline:3px solid #007077; outline-offset:4px; }
+details { margin:1.35em 0; border-block:1px solid #baaa89; }
+summary { display:flex; align-items:center; gap:16px; cursor:pointer; padding:18px 0; font-weight:bold; line-height:1.25; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:"+"; margin-left:auto; font:26px/1 var(--sans); }
+details[open] summary::after { content:"−"; }
+summary:hover,details[open] summary { color:#8b3828; }
+.sample {
+  flex:0 0 39px;
+  height:44px;
+  transform:rotate(-5deg);
+  background:repeating-linear-gradient(45deg,#ffffff15 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(-45deg,#22030038 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,#a33325 0 9px,#d4b484 9px 11px,#6d3926 11px 15px);
+  box-shadow:1px 2px 3px #4b321740;
+}
+.flax { transform:rotate(5deg); background-color:#d5b578; background-blend-mode:normal,normal,soft-light; }
+.aside { padding:0 0 24px 55px; font-size:.9em; }
+.aside>a { display:inline-block; margin-top:1em; font:600 15px/1.5 var(--sans); }
+.signature { font-size:1.6em; font-style:italic; }
+.departure { padding:clamp(44px,6vw,96px) 5%; text-align:center; background:radial-gradient(ellipse,#143841,transparent 75%); }
+.departure h2 { font-size:clamp(32px,4.2vw,68px); line-height:1.1; margin:20px auto; }
+.departure h2+p { max-width:42ch; margin:auto auto 24px; font-size:21px; }
+.departure small { display:block; margin-top:14px; }
+footer { border-top:1px solid var(--edge); }
+@media (max-width:1050px) {
+  .opening { grid-template-columns:48% 1fr; gap:3%; }
+  .choices { gap:16px; }
+  .choices a { font-size:15px; }
+}
+@media (max-width:810px) {
+  .opening { display:flex; flex-direction:column; gap:26px; max-width:610px; }
+  .preface { font-size:20px; }
+  h1 { font-size:clamp(52px,11.8vw,74px); margin:13px 0 20px; }
+  .quay { aspect-ratio:1.5; }
+  .quay span { padding:65px 20px 16px; }
+  .quay small { font-size:10px; }
+  .choices { margin:22px 0 13px; }
+  .enter { padding:14px; gap:12px; }
+  .aside { padding-left:0; }
+  .sample { flex-basis:30px; height:36px; }
+  summary { gap:12px; }
+}
+@media (max-width:380px) {
+  .choices { gap:12px; }
+  .choices a { font-size:14px; }
+  .choices .enter { padding:14px 10px; gap:7px; }
+}

@@ -40,3 +40,9 @@ See [A world in one afternoon](VISION.md) for the design, comparable projects, s
 ## Credits and reuse
 
 This pilot was developed with OpenAI Codex. The [code license](LICENSE) is MIT. The [credits](CREDITS.md) identify the generated illustration, original material and outside sources. This independent study has no affiliation with the author’s estate, publishers or the Dorothy Dunnett Society.
+
+## Atlas of technology
+
+[Step into the Charetty dye works](https://eldrgeek.github.io/niccolo-world/dye-works.html). Pick a number or a name, try a colour on wool, then trace the materials back from Bruges. Start at [the black cloth](https://eldrgeek.github.io/niccolo-world/dye-works.html#black) to see three trades meet. Each object and each stop has its own address. The imagined room has no plot revelations.
+
+The workshop runs directly from dye-works.html. To add another trail, see [content/dye-works.js](content/dye-works.js). Give each object a stable id, a position in percentages from the top left, a craft, one or more route keys and sources. Route stops go from Bruges towards the origin. Use decimal longitude then latitude, mark a proposed leg with inferred on its destination, and use via only for schematic bends. Keep sources and local uncertainty visible. Run the tests and check both marker and keyboard access.

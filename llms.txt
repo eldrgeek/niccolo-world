@@ -23,3 +23,4 @@ Use the single-scene export for spoiler-limited work. The complete data and exte
 ## Atlas of technology
 
 - [Charetty dye works](https://eldrgeek.github.io/niccolo-world/dye-works.html) is an imagined room without plot spoilers. [Workshop data and evidence](https://eldrgeek.github.io/niccolo-world/content/dye-works.js) are separate from the chronology. Links use #object or #object/route/one-based-stop, e.g. #black/alum/3. Routes trace materials backwards, with inferred legs and schematic bends. They do not establish fictional purchases.
+- [Murano glassworks](https://eldrgeek.github.io/niccolo-world/murano.html) and [sources](https://eldrgeek.github.io/niccolo-world/content/murano.js) use the same object links. The separate spectacle bench uses #make/cut, #make/grind, #make/polish, #make/fit and #make/read. No novel chronology is loaded. The crafts are reconstructed. The 1462 Milan to Florence order does not identify a Murano glass supplier.

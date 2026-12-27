@@ -1,6 +1,8 @@
 'use strict';
 const byId=id=>document.getElementById(id);
-const {objects,routes,sources}=dyeWorks;
+// Both workshops use the same room, source panel, journey controls and map.
+const hasBench=typeof murano!=='undefined';
+const {objects,routes,sources}=hasBench?murano:dyeWorks;
 const mapView=tradeMap(byId('sea'),byId('labels'));
 let object,route,step;
 const returnId=new URLSearchParams(location.search).get('stop');
@@ -17,13 +19,15 @@ function mark(parent,index){
   [...byId(parent).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
 }
 function visit(item,routeId='',stop=0){
-  const tag='#'+item.id+(routeId?'/'+routeId+'/'+(stop+1):'');
+  navigate('#'+item.id+(routeId?'/'+routeId+'/'+(stop+1):''),!!route!==!!routeId||!!lesson);
+}
+function navigate(tag,focusNotes){
   if(location.hash!==tag){
     try{history.pushState(null,'',tag);}catch{location.hash=tag;}
   }
-  const focusNotes=!!route!==!!routeId;
+
   render();
-  if(focusNotes)byId('title').focus({preventScroll:true});
+  if(focusNotes)byId(lesson?'work':'title').focus({preventScroll:true});
   if(matchMedia('(max-width:810px)').matches){
     document.querySelector('.display').scrollIntoView({block:'start'});
   }
@@ -43,6 +47,11 @@ objects.forEach((item,i)=>{
 for(const [id,r] of Object.entries(routes)){
   button('goods',r.name,()=>visit(objects.find(o=>o.routes[0]===id),id));
 }
+let lesson=null;
+if(hasBench){
+  byId('make').onclick=()=>openLesson(0);
+  lessons.forEach((l,i)=>button('steps',(i+1)+' · '+l.name,()=>openLesson(i)));
+}
 byId('insideRoom').onclick=()=>visit(object);
 byId('goMap').onclick=()=>visit(object,route||object.routes[0]);
 byId('marks').onclick=()=>{
@@ -61,7 +70,7 @@ for(const dialog of document.querySelectorAll('dialog')){
 byId('sources').onclick=()=>{
   const list=byId('citations');
   list.replaceChildren();
-  for(const id of (route?routes[route]:object).refs){
+  for(const id of (lesson||(route?routes[route]:object)).refs){
     const [title,note,url]=sources[id];
     const a=document.createElement('a'), p=document.createElement('p');
     a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=title+' ↗';
@@ -104,9 +113,10 @@ function showObject(){
     control.onclick=()=>trial(control.getAttribute('aria-pressed')==='false');
   }
   byId('trace').replaceChildren();
+  if(hasBench)button('trace','Make spectacles →',()=>openLesson(0)).className='cta';
   object.routes.forEach((id,index)=>{
     const b=button('trace','Trace the '+routes[id].name.toLowerCase()+' →',()=>visit(object,id));
-    if(!index)b.className='cta';
+    if(!index&&!hasBench)b.className='cta';
   });
 }
 function showRoute(){
@@ -138,13 +148,19 @@ function render(){
   object=objects.find(o=>o.id===item)||objects[0];
   route=object.routes.includes(id)?id:'';
   step=route&&Number.isInteger(+n)&&+n>0&&+n<=routes[route].stops.length?+n-1:0;
+  lesson=hasBench&&item==='make'?lessons.find(l=>l.id===id):null;
+  if(lesson)object=objects.find(o=>o.id==='rivet');
   const travel=!!route;
+  if(hasBench){
+    for(const el of ['bench','steps','lesson'])byId(el).hidden=!lesson;
+    byId('make').setAttribute('aria-pressed',String(!!lesson));
+  }
   for(const el of ['chart','journey','mapTools','goods'])byId(el).hidden=!travel;
-  for(const el of ['room','trace','roomTools','selection','experiment','aside'])byId(el).hidden=travel;
-  byId('insideRoom').setAttribute('aria-pressed',String(!travel));
+  for(const el of ['room','trace','roomTools','selection','experiment','aside'])byId(el).hidden=travel||!!lesson;
+  byId('insideRoom').setAttribute('aria-pressed',String(!travel&&!lesson));
   byId('goMap').setAttribute('aria-pressed',String(travel));
   byId('copy').textContent='Copy link';
-  if(travel)showRoute();else showObject();
+  if(lesson)showLesson(lesson);else if(travel)showRoute();else showObject();
   byId('spoken').textContent=byId('metadata').textContent+' · '+byId('title').textContent+'. '+byId('lead').textContent;
 
 }

@@ -162,7 +162,7 @@ test('The bench works through all five stages, keyboard slider limits and bookma
         assert.doesNotMatch(get('diagram').innerHTML,/undefined|NaN|Infinity/);
         assert.ok(get('feedback').textContent.length);
         if(name==='cut'&&value===50)assert.match(get('feedback').textContent,/Clear/);
-        if(name==='read'&&value===3)assert.match(get('feedback').textContent,/turning a page/);
+        if(name==='read'&&value===3)assert.match(work.getAttribute('aria-valuetext'),/turning a page/);
       }
       get('nextStep').onclick();
     }

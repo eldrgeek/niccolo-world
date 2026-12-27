@@ -41,7 +41,7 @@ function showLesson(l){
     settings.set(l.id,n);
     const [art,feedback]=l.draw(n);
     byId('diagram').innerHTML=art;
-    byId('feedback').textContent=feedback;
+    byId('feedback').textContent=feedback===parchment?'You can read it yourself.':feedback;
     work.style.setProperty('--filled',(n/work.max*100)+'%');
     work.setAttribute('aria-valuetext',(l.max?(n?'Pair '+n:'Unaided'):n+'%')+'. '+feedback);
   };
